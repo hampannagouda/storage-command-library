@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beginner-friendly interactive cheatsheet matching basic storage commands with their purpose across Linux, SAN, NAS, VMware, and PowerShell.">
+  <title>Storage Command Cheatsheet | Beginner Reference Guide</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Library Navigation">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M3 5V19A9 3 0 0 0 21 19V5"></path>
+            <path d="M3 12A9 3 0 0 0 21 12"></path>
+          </svg>
+          <span class="logo-text">Storage<span class="highlight">Sheet</span></span>
+        </div>
+        <p class="tagline">Command & Purpose Guide</p>
+      </div>
+
+      <nav class="categories-nav" aria-label="Categories">
+        <h2 class="section-title">Categories</h2>
+        <ul id="categories-list" class="categories-list">
+          <li>
+            <button id="btn-cat-all" class="category-btn active" data-category="all">
+              <span class="cat-name">All Categories</span>
+              <span id="count-all" class="cat-count">0</span>
+            </button>
+          </li>
+          <li>
+            <button id="btn-cat-linux" class="category-btn" data-category="Linux">
+              <span class="cat-name">Linux Commands</span>
+              <span id="count-linux" class="cat-count">0</span>
+            </button>
+          </li>
+          <li>
+            <button id="btn-cat-san" class="category-btn" data-category="SAN">
+              <span class="cat-name">SAN Commands</span>
+              <span id="count-san" class="cat-count">0</span>
+            </button>
+          </li>
+          <li>
+            <button id="btn-cat-nas" class="category-btn" data-category="NAS">
+              <span class="cat-name">NAS Commands</span>
+              <span id="count-nas" class="cat-count">0</span>
+            </button>
+          </li>
+          <li>
+            <button id="btn-cat-vmware" class="category-btn" data-category="VMware">
+              <span class="cat-name">VMware Commands</span>
+              <span id="count-vmware" class="cat-count">0</span>
+            </button>
+          </li>
+          <li>
+            <button id="btn-cat-powershell" class="category-btn" data-category="PowerShell">
+              <span class="cat-name">PowerShell Scripts</span>
+              <span id="count-powershell" class="cat-count">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Instructions Panel -->
+      <section class="instructions-panel" aria-labelledby="instructions-title">
+        <h3 id="instructions-title" class="section-title">Beginner Tips</h3>
+        <ul class="tips-list">
+          <li>Select a category or search to narrow down the list.</li>
+          <li>Copy commands instantly using the copy buttons.</li>
+          <li>Click a row or details icon to view working examples and expected terminal outputs.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="main-header">
+        <div class="header-left">
+          <h1 class="page-title">Storage Commands Sheet <span class="badge" id="category-badge">All</span></h1>
+          <p class="page-description">Essential storage operations paired with their operational purpose.</p>
+        </div>
+      </header>
+
+      <!-- Search Bar -->
+      <section class="search-section" aria-label="Search Controls">
+        <div class="search-wrapper">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-input" placeholder="Search commands, syntax, or purpose (e.g. initialize disk, nfs, mount)..." aria-label="Search command library">
+          <button id="btn-clear-search" class="clear-search-btn" aria-label="Clear search" style="display: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Cheatsheet Layout -->
+      <section class="cheatsheet-section" aria-label="Commands Cheatsheet">
+        <div class="cheatsheet-container">
+          <div class="cheatsheet-header-row">
+            <div class="col-head col-command">Command & Syntax</div>
+            <div class="col-head col-category">Category</div>
+            <div class="col-head col-purpose">Purpose / Description</div>
+            <div class="col-head col-action">Actions</div>
+          </div>
+          <div id="cheatsheet-rows" class="cheatsheet-rows">
+            <!-- Dynamically populated rows -->
+          </div>
+        </div>
+
+        <!-- No Results Empty State -->
+        <div id="empty-state" class="empty-state" style="display: none;">
+          <div class="empty-icon-wrapper">
+            <svg class="empty-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </div>
+          <h3>No matching commands found</h3>
+          <p>We couldn't find any command matching your query. Try searching for a different keyword or resetting filters.</p>
+          <button id="btn-reset-filters" class="btn btn-secondary">Clear Search & Filters</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification Container for Copied Commands -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Database & Application Scripts -->
+  <script src="commands-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
