@@ -29,12 +29,12 @@ const counts = {
 
 // Glow color mapping for dynamic backgrounds
 const GLOW_COLORS = {
-  all: "rgba(75, 107, 245, 0.08)",
-  Linux: "rgba(56, 189, 248, 0.08)",
-  SAN: "rgba(192, 132, 252, 0.08)",
-  NAS: "rgba(52, 211, 153, 0.08)",
-  VMware: "rgba(251, 146, 60, 0.08)",
-  PowerShell: "rgba(96, 165, 250, 0.08)"
+  all: "rgba(75, 107, 245, 0.05)",
+  Linux: "rgba(56, 189, 248, 0.15)",
+  SAN: "rgba(192, 132, 252, 0.15)",
+  NAS: "rgba(52, 211, 153, 0.15)",
+  VMware: "rgba(251, 146, 60, 0.15)",
+  PowerShell: "rgba(96, 165, 250, 0.15)"
 };
 
 // State
