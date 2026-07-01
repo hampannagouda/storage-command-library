@@ -27,6 +27,16 @@ const counts = {
   PowerShell: document.getElementById("count-powershell")
 };
 
+// Glow color mapping for dynamic backgrounds
+const GLOW_COLORS = {
+  all: "rgba(75, 107, 245, 0.08)",
+  Linux: "rgba(56, 189, 248, 0.08)",
+  SAN: "rgba(192, 132, 252, 0.08)",
+  NAS: "rgba(52, 211, 153, 0.08)",
+  VMware: "rgba(251, 146, 60, 0.08)",
+  PowerShell: "rgba(96, 165, 250, 0.08)"
+};
+
 // State
 let activeCategory = "all";
 let searchQuery = "";
@@ -41,6 +51,7 @@ function init() {
 function renderApp() {
   updateCounts();
   renderCheatsheet();
+  updateBackgroundGlow();
 }
 
 // Update sidebar counts based on full INITIAL_COMMANDS database
@@ -109,14 +120,25 @@ function renderCheatsheet() {
     });
   }
 
-  // Update top title badge
+  // Update top title badge text and styles
   categoryBadge.textContent = activeCategory === "all" ? "All" : activeCategory;
+  categoryBadge.className = "badge"; // Reset classes
+  if (activeCategory !== "all") {
+    categoryBadge.classList.add(activeCategory.toLowerCase());
+  }
+}
+
+// Update the dynamic radial glow background color
+function updateBackgroundGlow() {
+  const newGlow = GLOW_COLORS[activeCategory] || GLOW_COLORS.all;
+  document.documentElement.style.setProperty("--glow-color", newGlow);
 }
 
 // Create Cheatsheet Row DOM element
 function createCheatsheetRow(cmd) {
   const wrapper = document.createElement("div");
   wrapper.className = "cheatsheet-row-wrapper";
+  wrapper.setAttribute("data-cat", cmd.category);
   
   const badgeClass = cmd.category.toLowerCase();
   
@@ -251,6 +273,12 @@ function copyToClipboard(text, buttonElement) {
   const showSuccessFeedback = () => {
     buttonElement.classList.add("copied");
     const originalHTML = buttonElement.innerHTML;
+    
+    // Choose dynamic color based on theme
+    const row = buttonElement.closest(".cheatsheet-row") || buttonElement.closest(".cheatsheet-row-wrapper");
+    const category = row ? row.getAttribute("data-cat") : "Linux";
+    
+    // Success tick animation
     buttonElement.innerHTML = `
       <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="20 6 9 17 4 12"></polyline>

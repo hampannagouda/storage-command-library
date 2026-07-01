@@ -3,11 +3,11 @@
    ========================================================================== */
 :root {
   /* Color Palette */
-  --bg-app: #090d16;
-  --bg-sidebar: #0f1626;
-  --bg-card: #151e33;
-  --bg-input: #1b263f;
-  --border-dim: #223152;
+  --bg-app: #080c14;
+  --bg-sidebar: #0e1422;
+  --bg-card: #131b2e;
+  --bg-input: #1a243a;
+  --border-dim: #212e4a;
   --border-focus: #4b6bf5;
   
   --text-main: #f1f5f9;
@@ -28,6 +28,9 @@
   --color-nas: #34d399;
   --color-vmware: #fb923c;
   --color-powershell: #60a5fa;
+  
+  /* Dynamic Background Glow Variable */
+  --glow-color: rgba(75, 107, 245, 0.08);
   
   /* Transitions */
   --transition-fast: 0.15s ease;
@@ -52,10 +55,30 @@
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-app);
+  /* Interactive dynamic radial glow background */
+  background-image: radial-gradient(circle at 75% 25%, var(--glow-color) 0%, transparent 65%);
+  background-attachment: fixed;
   color: var(--text-main);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* Dynamic Grid Pattern Layer */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.007) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.007) 1px, transparent 1px);
+  background-size: 32px 32px;
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* Custom Scrollbars */
@@ -81,6 +104,8 @@ body {
   display: grid;
   grid-template-columns: 280px 1fr;
   min-height: 100vh;
+  position: relative;
+  z-index: 1;
 }
 
 /* ==========================================================================
@@ -186,6 +211,13 @@ body {
   font-weight: 600;
 }
 
+/* Category Specific Active Button Borders */
+.category-btn.active[data-category="Linux"] { border-color: rgba(56, 189, 248, 0.4); background-color: rgba(56, 189, 248, 0.08); }
+.category-btn.active[data-category="SAN"] { border-color: rgba(192, 132, 252, 0.4); background-color: rgba(192, 132, 252, 0.08); }
+.category-btn.active[data-category="NAS"] { border-color: rgba(52, 211, 153, 0.4); background-color: rgba(52, 211, 153, 0.08); }
+.category-btn.active[data-category="VMware"] { border-color: rgba(251, 146, 60, 0.4); background-color: rgba(251, 146, 60, 0.08); }
+.category-btn.active[data-category="PowerShell"] { border-color: rgba(96, 165, 250, 0.4); background-color: rgba(96, 165, 250, 0.08); }
+
 .cat-count {
   font-size: 0.75rem;
   padding: 0.15rem 0.5rem;
@@ -200,6 +232,11 @@ body {
   border-color: var(--primary);
   color: var(--text-main);
 }
+.category-btn.active[data-category="Linux"] .cat-count { border-color: var(--color-linux); }
+.category-btn.active[data-category="SAN"] .cat-count { border-color: var(--color-san); }
+.category-btn.active[data-category="NAS"] .cat-count { border-color: var(--color-nas); }
+.category-btn.active[data-category="VMware"] .cat-count { border-color: var(--color-vmware); }
+.category-btn.active[data-category="PowerShell"] .cat-count { border-color: var(--color-powershell); }
 
 /* Instructions panel in sidebar */
 .instructions-panel {
@@ -269,7 +306,14 @@ body {
   border-radius: 20px;
   color: var(--text-main);
   text-transform: uppercase;
+  transition: all var(--transition-normal);
 }
+
+.badge.linux { border-color: var(--color-linux); background: rgba(56, 189, 248, 0.15); }
+.badge.san { border-color: var(--color-san); background: rgba(192, 132, 252, 0.15); }
+.badge.nas { border-color: var(--color-nas); background: rgba(52, 211, 153, 0.15); }
+.badge.vmware { border-color: var(--color-vmware); background: rgba(251, 146, 60, 0.15); }
+.badge.powershell { border-color: var(--color-powershell); background: rgba(96, 165, 250, 0.15); }
 
 .page-description {
   color: var(--text-muted);
@@ -372,6 +416,7 @@ body {
   border-radius: 12px;
   box-shadow: var(--shadow-md);
   overflow: hidden;
+  backdrop-filter: blur(10px);
 }
 
 /* Cheat sheet columns layout grid definition */
@@ -415,12 +460,17 @@ body {
 }
 
 .cheatsheet-row:hover {
-  background-color: rgba(75, 107, 245, 0.04);
+  background-color: rgba(255, 255, 255, 0.02);
 }
 
 .cheatsheet-row-wrapper.expanded .cheatsheet-row {
-  background-color: rgba(75, 107, 245, 0.07);
+  background-color: rgba(75, 107, 245, 0.05);
 }
+.cheatsheet-row-wrapper.expanded[data-cat="Linux"] .cheatsheet-row { background-color: rgba(56, 189, 248, 0.05); }
+.cheatsheet-row-wrapper.expanded[data-cat="SAN"] .cheatsheet-row { background-color: rgba(192, 132, 252, 0.05); }
+.cheatsheet-row-wrapper.expanded[data-cat="NAS"] .cheatsheet-row { background-color: rgba(52, 211, 153, 0.05); }
+.cheatsheet-row-wrapper.expanded[data-cat="VMware"] .cheatsheet-row { background-color: rgba(251, 146, 60, 0.05); }
+.cheatsheet-row-wrapper.expanded[data-cat="PowerShell"] .cheatsheet-row { background-color: rgba(96, 165, 250, 0.05); }
 
 /* Column styles */
 .col-command {
@@ -556,6 +606,11 @@ body {
   transform: rotate(180deg);
   color: var(--primary);
 }
+.cheatsheet-row-wrapper.expanded[data-cat="Linux"] .chevron-icon { color: var(--color-linux); }
+.cheatsheet-row-wrapper.expanded[data-cat="SAN"] .chevron-icon { color: var(--color-san); }
+.cheatsheet-row-wrapper.expanded[data-cat="NAS"] .chevron-icon { color: var(--color-nas); }
+.cheatsheet-row-wrapper.expanded[data-cat="VMware"] .chevron-icon { color: var(--color-vmware); }
+.cheatsheet-row-wrapper.expanded[data-cat="PowerShell"] .chevron-icon { color: var(--color-powershell); }
 
 /* ==========================================================================
    ACCORDION EXPANDED DETAILS PANEL
@@ -563,7 +618,7 @@ body {
 .cheatsheet-details-panel {
   max-height: 0;
   overflow: hidden;
-  background-color: rgba(5, 7, 10, 0.3);
+  background-color: rgba(5, 7, 10, 0.45);
   transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -579,7 +634,7 @@ body {
 }
 
 .cheatsheet-row-wrapper.expanded .cheatsheet-details-panel {
-  max-height: 500px; /* Large enough value to fit dynamic contents */
+  max-height: 600px; /* Large enough value to fit dynamic contents */
 }
 
 .cheatsheet-row-wrapper.expanded .details-content {
@@ -624,7 +679,7 @@ body {
 
 /* Output terminal layout */
 .output-terminal {
-  background-color: #05070a;
+  background-color: #04060b;
   border: 1px solid var(--border-dim);
   border-radius: 6px;
   padding: 0.75rem;
@@ -632,7 +687,7 @@ body {
   font-size: 0.8rem;
   color: #10b981;
   overflow-x: auto;
-  max-height: 200px;
+  max-height: 250px;
   white-space: pre;
 }
 
