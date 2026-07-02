@@ -404,7 +404,7 @@ body::before {
 }
 
 /* ==========================================================================
-   CHEATSHEET COMPONENT (Stripe/GitBook light styled)
+   CHEATSHEET COMPONENT (Stripe/GitBook light styled, flat layout)
    ========================================================================== */
 .cheatsheet-section {
   width: 100%;
@@ -418,11 +418,11 @@ body::before {
   overflow: hidden;
 }
 
-/* Columns layout grid */
+/* Flat column grid layout: Command, Purpose, Example, Category */
 .cheatsheet-header-row,
 .cheatsheet-row {
   display: grid;
-  grid-template-columns: 340px 140px 1fr 100px;
+  grid-template-columns: 240px 1fr 280px 110px;
   gap: 1.5rem;
   align-items: center;
 }
@@ -442,43 +442,38 @@ body::before {
   letter-spacing: 1px;
 }
 
-/* Row wrappers (for row + details list) */
-.cheatsheet-row-wrapper {
-  border-bottom: 1px solid var(--border-dim);
-}
-
-.cheatsheet-row-wrapper:last-child {
-  border-bottom: none;
-}
-
 /* Data Row */
 .cheatsheet-row {
   padding: 1.25rem 1.5rem;
-  cursor: pointer;
+  border-bottom: 1px solid var(--border-dim);
   transition: background-color var(--transition-fast);
+}
+
+.cheatsheet-row:last-child {
+  border-bottom: none;
 }
 
 .cheatsheet-row:hover {
   background-color: var(--bg-app);
 }
 
-.cheatsheet-row-wrapper.expanded .cheatsheet-row {
-  background-color: rgba(75, 107, 245, 0.03);
-}
-.cheatsheet-row-wrapper.expanded[data-cat="Linux"] .cheatsheet-row { background-color: rgba(56, 189, 248, 0.03); }
-.cheatsheet-row-wrapper.expanded[data-cat="SAN"] .cheatsheet-row { background-color: rgba(192, 132, 252, 0.03); }
-.cheatsheet-row-wrapper.expanded[data-cat="NAS"] .cheatsheet-row { background-color: rgba(52, 211, 153, 0.03); }
-.cheatsheet-row-wrapper.expanded[data-cat="VMware"] .cheatsheet-row { background-color: rgba(251, 146, 60, 0.03); }
-.cheatsheet-row-wrapper.expanded[data-cat="PowerShell"] .cheatsheet-row { background-color: rgba(96, 165, 250, 0.03); }
-
 /* Column styles */
 .col-command {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.35rem;
 }
 
-.syntax-code-wrapper {
+.cmd-title-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  font-family: 'Fira Code', monospace;
+}
+
+/* Unify code blocks syntax and example */
+.syntax-code-wrapper,
+.example-code-wrapper {
   position: relative;
   background-color: var(--bg-app);
   border: 1px solid var(--border-dim);
@@ -486,26 +481,33 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.4rem 2.5rem 0.4rem 0.75rem;
+  padding: 0.35rem 2.2rem 0.35rem 0.6rem;
   max-width: 100%;
   overflow: hidden;
 }
 
-.syntax-code-wrapper code {
+.syntax-code-wrapper code,
+.example-code-wrapper code {
   font-family: 'Fira Code', monospace;
   font-size: 0.8rem;
   font-weight: 500;
-  text-overflow: ellipsis;
-  overflow: hidden;
+  overflow-x: auto;
   white-space: nowrap;
+  width: 100%;
 }
 
-.cheatsheet-row[data-cat="Linux"] code { color: var(--color-linux); }
-.cheatsheet-row[data-cat="SAN"] code { color: var(--color-san); }
-.cheatsheet-row[data-cat="NAS"] code { color: var(--color-nas); }
-.cheatsheet-row[data-cat="VMware"] code { color: var(--color-vmware); }
-.cheatsheet-row[data-cat="PowerShell"] code { color: var(--color-powershell); }
+/* Command text colors based on categories */
+.cheatsheet-row[data-cat="Linux"] .syntax-code-wrapper code { color: var(--color-linux); }
+.cheatsheet-row[data-cat="SAN"] .syntax-code-wrapper code { color: var(--color-san); }
+.cheatsheet-row[data-cat="NAS"] .syntax-code-wrapper code { color: var(--color-nas); }
+.cheatsheet-row[data-cat="VMware"] .syntax-code-wrapper code { color: var(--color-vmware); }
+.cheatsheet-row[data-cat="PowerShell"] .syntax-code-wrapper code { color: var(--color-powershell); }
 
+.example-code-wrapper code {
+  color: var(--text-main);
+}
+
+/* Copy buttons */
 .btn-row-copy {
   position: absolute;
   right: 0.35rem;
@@ -532,7 +534,20 @@ body::before {
   border-color: var(--success);
 }
 
-/* Category Badge formatting */
+/* Purpose Column */
+.col-purpose {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  padding-right: 0.5rem;
+}
+
+/* Example Column */
+.col-example {
+  width: 100%;
+}
+
+/* Category Badge */
 .col-category {
   display: flex;
 }
@@ -551,144 +566,6 @@ body::before {
 .category-tag.nas { background: rgba(5, 150, 105, 0.08); color: var(--color-nas); }
 .category-tag.vmware { background: rgba(234, 88, 12, 0.08); color: var(--color-vmware); }
 .category-tag.powershell { background: rgba(37, 99, 235, 0.08); color: var(--color-powershell); }
-
-/* Purpose Column */
-.col-purpose {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.cmd-title-name {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.cmd-purpose-text {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  line-height: 1.4;
-}
-
-/* Actions column (expand arrow) */
-.col-action {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.btn-expand {
-  background: transparent;
-  border: 1px solid var(--border-dim);
-  color: var(--text-muted);
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all var(--transition-normal);
-}
-
-.btn-expand:hover {
-  border-color: var(--border-focus);
-  color: var(--primary);
-  background-color: var(--primary-glow);
-}
-
-.chevron-icon {
-  transition: transform var(--transition-normal);
-}
-
-.cheatsheet-row-wrapper.expanded .chevron-icon {
-  transform: rotate(180deg);
-  color: var(--primary);
-}
-.cheatsheet-row-wrapper.expanded[data-cat="Linux"] .chevron-icon { color: var(--color-linux); }
-.cheatsheet-row-wrapper.expanded[data-cat="SAN"] .chevron-icon { color: var(--color-san); }
-.cheatsheet-row-wrapper.expanded[data-cat="NAS"] .chevron-icon { color: var(--color-nas); }
-.cheatsheet-row-wrapper.expanded[data-cat="VMware"] .chevron-icon { color: var(--color-vmware); }
-.cheatsheet-row-wrapper.expanded[data-cat="PowerShell"] .chevron-icon { color: var(--color-powershell); }
-
-/* ==========================================================================
-   ACCORDION EXPANDED DETAILS PANEL
-   ========================================================================== */
-.cheatsheet-details-panel {
-  max-height: 0;
-  overflow: hidden;
-  background-color: #fafbfc; /* Warm paper light tint */
-  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.details-content {
-  padding: 0 1.5rem 1.5rem 1.5rem;
-  border-top: 1px dashed var(--border-dim);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  opacity: 0;
-  transform: translateY(-10px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.cheatsheet-row-wrapper.expanded .cheatsheet-details-panel {
-  max-height: 600px;
-}
-
-.cheatsheet-row-wrapper.expanded .details-content {
-  opacity: 1;
-  transform: translateY(0);
-  padding-top: 1.5rem;
-}
-
-.details-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.details-block-title {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  letter-spacing: 0.5px;
-}
-
-/* Example box code wrapping */
-.example-code-wrapper {
-  position: relative;
-  background-color: var(--bg-app);
-  border: 1px solid var(--border-dim);
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  padding: 0.75rem 3rem 0.75rem 1rem;
-}
-
-.example-code-wrapper code {
-  font-family: 'Fira Code', monospace;
-  font-size: 0.85rem;
-  color: var(--text-main);
-  overflow-x: auto;
-  white-space: nowrap;
-  width: 100%;
-}
-
-/* Output terminal layout - Keep Dark for realistic Unix console feel */
-.output-terminal {
-  background-color: #0d1321;
-  border: 1px solid #1e293b;
-  border-radius: 6px;
-  padding: 0.75rem;
-  font-family: 'Fira Code', monospace;
-  font-size: 0.8rem;
-  color: #10b981;
-  overflow-x: auto;
-  max-height: 250px;
-  white-space: pre;
-}
 
 /* ==========================================================================
    EMPTY STATE STYLING
@@ -848,7 +725,7 @@ body::before {
   .cheatsheet-row {
     grid-template-columns: 1fr;
     gap: 0.75rem;
-    padding: 1.25rem 1.5rem 0.5rem 1.5rem;
+    padding: 1.25rem 1.5rem;
   }
   
   .col-command {
@@ -859,28 +736,8 @@ body::before {
     order: -1;
   }
   
-  .col-action {
+  .col-example {
     width: 100%;
-    border-top: 1px solid var(--border-dim);
-    padding-top: 0.75rem;
-    justify-content: center;
-  }
-  
-  .btn-expand {
-    width: 100%;
-    border-radius: 6px;
-    gap: 0.5rem;
-    padding: 0.5rem;
-  }
-  
-  .btn-expand::after {
-    content: "Toggle Details View";
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-  
-  .details-content {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    margin-top: 0.5rem;
   }
 }

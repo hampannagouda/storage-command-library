@@ -1,410 +1,294 @@
 const INITIAL_COMMANDS = [
   // ==========================================
-  // --- LINUX STORAGE COMMANDS ---
+  // --- LINUX BASIC COMMANDS ---
   // ==========================================
   {
-    id: "linux-lsblk",
+    id: "linux-ls",
     category: "Linux",
-    name: "Identify Storage Devices",
-    description: "Lists all available block devices, partition tables, and mount points in a clear tree layout. Essential first step to verify disk connectivity.",
-    syntax: "lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,UUID",
-    example: "lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,UUID",
-    expectedOutput: `NAME        FSTYPE    SIZE MOUNTPOINT UUID
-sda                  80G            
-├─sda1      vfat     512M /boot/efi   A1B2-C3D4
-└─sda2      ext4    79.5G /           8f7d93a1-2b8c-4a3d-9e12-7f5b3c4d2a1b
-sdb                  100G            
-└─sdb1      ext4     100G /mnt/data   3c4b5d6a-7e8f-9a0b-1c2d-3e4f5a6b7c8d`
+    name: "ls",
+    description: "Lists files and folders in the current directory.",
+    syntax: "ls [options] [path]",
+    example: "ls -la",
+    expectedOutput: `total 16
+drwxr-xr-x  4 root root 4096 Jul  1 14:00 .
+drwxr-xr-x 20 root root 4096 Jul  1 10:00 ..
+-rw-r--r--  1 root root  220 Jul  1 10:00 .bashrc
+-rw-r--r--  1 root root  807 Jul  1 14:00 notes.txt`
+  },
+  {
+    id: "linux-cd",
+    category: "Linux",
+    name: "cd",
+    description: "Changes the active working directory.",
+    syntax: "cd [directory_path]",
+    example: "cd /var/log",
+    expectedOutput: "" // Runs silently on success
+  },
+  {
+    id: "linux-pwd",
+    category: "Linux",
+    name: "pwd",
+    description: "Displays the absolute path of the current directory.",
+    syntax: "pwd",
+    example: "pwd",
+    expectedOutput: "/var/log"
+  },
+  {
+    id: "linux-mkdir",
+    category: "Linux",
+    name: "mkdir",
+    description: "Creates a new empty directory.",
+    syntax: "mkdir [directory_name]",
+    example: "mkdir /mnt/backup",
+    expectedOutput: "" // Runs silently on success
+  },
+  {
+    id: "linux-cp",
+    category: "Linux",
+    name: "cp",
+    description: "Copies files or directories from source to destination.",
+    syntax: "cp [options] [source] [destination]",
+    example: "cp notes.txt /mnt/backup/",
+    expectedOutput: "" // Runs silently on success
+  },
+  {
+    id: "linux-mv",
+    category: "Linux",
+    name: "mv",
+    description: "Moves or renames files or directories.",
+    syntax: "mv [source] [destination]",
+    example: "mv logs.txt /var/log/old_logs.txt",
+    expectedOutput: "" // Runs silently on success
+  },
+  {
+    id: "linux-rm",
+    category: "Linux",
+    name: "rm",
+    description: "Deletes files or directories.",
+    syntax: "rm [options] [file_path]",
+    example: "rm temp_file.txt",
+    expectedOutput: "" // Runs silently on success
+  },
+  {
+    id: "linux-cat",
+    category: "Linux",
+    name: "cat",
+    description: "Reads a file and displays its content on the screen.",
+    syntax: "cat [file_path]",
+    example: "cat /etc/hostname",
+    expectedOutput: "dev-storage-server"
+  },
+  {
+    id: "linux-chmod",
+    category: "Linux",
+    name: "chmod",
+    description: "Changes the read, write, and execute permissions of a file.",
+    syntax: "chmod [permissions] [file_path]",
+    example: "chmod 755 script.sh",
+    expectedOutput: "" // Runs silently on success
   },
   {
     id: "linux-df",
     category: "Linux",
-    name: "Check Free Disk Space",
-    description: "Displays summary of disk space usage, capacity, and active mount directories in human-readable sizes.",
-    syntax: "df -hT",
-    example: "df -hT",
-    expectedOutput: `Filesystem                  Type      Size  Used Avail Use% Mounted on
-/dev/sda2                   ext4       79G   22G   53G  30% /
-/dev/sdb1                   ext4       99G   45G   49G  48% /mnt/data`
+    name: "df",
+    description: "Displays disk space usage metrics for all mounted systems.",
+    syntax: "df -h",
+    example: "df -h",
+    expectedOutput: `Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        79G   22G   53G  30% /
+/dev/sdb1        99G   45G   49G  48% /mnt/data`
   },
   {
-    id: "linux-du",
+    id: "linux-free",
     category: "Linux",
-    name: "Check Directory Size",
-    description: "Calculates and displays the exact disk space used by directories and files, highlighting storage hogs.",
-    syntax: "du -sh [directory_path]",
-    example: "du -sh /var/log/*",
-    expectedOutput: `12M     /var/log/alternatives.log
-4.0K    /var/log/apache2
-244M    /var/log/journal
-1.2M    /var/log/syslog`
+    name: "free",
+    description: "Displays system memory (RAM) usage details.",
+    syntax: "free -h",
+    example: "free -h",
+    expectedOutput: `              total        used        free      shared  buff/cache   available
+Mem:           15Gi       3.2Gi       5.8Gi       112Mi       6.0Gi        11Gi
+Swap:         2.0Gi          0B       2.0Gi`
   },
   {
-    id: "linux-fdisk-list",
+    id: "linux-top",
     category: "Linux",
-    name: "Show Partition Tables",
-    description: "Lists all physical storage devices, sizes, sector layouts, and system partition types present on the machine.",
-    syntax: "fdisk -l",
-    example: "fdisk -l",
-    expectedOutput: `Disk /dev/sda: 80 GiB, 85899345920 bytes, 167772160 sectors
-Disk model: Virtual Disk
-Units: sectors of 1 * 512 = 512 bytes
-Sector size (logical/physical): 512 bytes / 512 bytes
-
-Device      Start       End   Sectors  Size Type
-/dev/sda1    2048   1050623   1048576  512M EFI System
-/dev/sda2 1050624 167770111 166719488 79.5G Linux filesystem`
-  },
-  {
-    id: "linux-parted",
-    category: "Linux",
-    name: "Create Partition (GPT/MBR)",
-    description: "Opens the parted tool command interface to define disk layouts and construct partition walls on a target drive.",
-    syntax: "parted [device] mklabel [gpt/msdos]",
-    example: "parted /dev/sdb mklabel gpt",
-    expectedOutput: `Information: You may need to update /etc/fstab.`
-  },
-  {
-    id: "linux-mkfs-ext4",
-    category: "Linux",
-    name: "Format Disk partition (Ext4)",
-    description: "Initializes and constructs an Ext4 filesystem structure on a partitioned device space to make it ready for data storage.",
-    syntax: "mkfs.ext4 [device_path]",
-    example: "mkfs.ext4 /dev/sdb1",
-    expectedOutput: `mke2fs 1.45.5 (07-Jan-2020)
-Creating filesystem with 26214400 4k blocks and 6553600 inodes
-Filesystem UUID: a7e384c2-901d-40c2-b9cf-1e9a7dfb2e81
-Writing superblocks and filesystem accounting information: done`
-  },
-  {
-    id: "linux-mkfs-xfs",
-    category: "Linux",
-    name: "Format Disk Partition (XFS)",
-    description: "Initializes and formats a device partition with the high-performance enterprise XFS filesystem.",
-    syntax: "mkfs.xfs -f [device_path]",
-    example: "mkfs.xfs -f /dev/sdb1",
-    expectedOutput: `meta-data=/dev/sdb1              isize=512    agcount=4, agsize=6553600 blks
-         =                       sectsz=512   attr=2, projid32bit=1
-data     =                       bsize=4096   blocks=26214400, imaxpct=25
-naming   =version 2              bsize=4096   ascii-ci=0, ftype=1
-log      =internal log           bsize=4096   blocks=12800, version=2`
-  },
-  {
-    id: "linux-mount",
-    category: "Linux",
-    name: "Mount Storage Directory",
-    description: "Attaches a physical disk partition to a folder path in the system tree, making files readable.",
-    syntax: "mount [device] [mount_point]",
-    example: "mount /dev/sdb1 /mnt/data",
-    expectedOutput: "" // Success
-  },
-  {
-    id: "linux-umount",
-    category: "Linux",
-    name: "Unmount Storage Device",
-    description: "Detaches a mounted device from its system directory safely, ensuring all cached writes are saved to disk.",
-    syntax: "umount [mount_point_or_device]",
-    example: "umount /mnt/data",
-    expectedOutput: "" // Success
-  },
-  {
-    id: "linux-rescan-scsi",
-    category: "Linux",
-    name: "Scan for New SCSI LUNs",
-    description: "Triggers a kernel-level hardware bus check to detect newly assigned SCSI storage drives without rebooting.",
-    syntax: "echo \"- - -\" > /sys/class/scsi_host/[host_number]/scan",
-    example: "echo \"- - -\" > /sys/class/scsi_host/host0/scan",
-    expectedOutput: "" // Success
-  },
-  {
-    id: "linux-pvcreate",
-    category: "Linux",
-    name: "LVM: Initialize Physical Volume",
-    description: "Marks a raw disk or partition as usable by the Logical Volume Manager (LVM) system.",
-    syntax: "pvcreate [device]",
-    example: "pvcreate /dev/sdb1",
-    expectedOutput: `Physical volume "/dev/sdb1" successfully created.`
-  },
-  {
-    id: "linux-vgcreate",
-    category: "Linux",
-    name: "LVM: Create Volume Group",
-    description: "Combines one or more LVM physical volumes into a single virtual storage pool.",
-    syntax: "vgcreate [vg_name] [pv_path]",
-    example: "vgcreate vg_storage /dev/sdb1",
-    expectedOutput: `Volume group "vg_storage" successfully created`
-  },
-  {
-    id: "linux-lvcreate",
-    category: "Linux",
-    name: "LVM: Create Logical Volume",
-    description: "Allocates storage space out of a Volume Group to carve out a new partition space for mounting.",
-    syntax: "lvcreate -L [size] -n [lv_name] [vg_name]",
-    example: "lvcreate -L 50G -n lv_data vg_storage",
-    expectedOutput: `Logical volume "lv_data" created.`
-  },
-  {
-    id: "linux-lvextend",
-    category: "Linux",
-    name: "LVM: Extend Logical Volume",
-    description: "Increases the boundary limit of an LVM logical volume (adds more gigabytes from the storage pool).",
-    syntax: "lvextend -L +[size] [lv_path]",
-    example: "lvextend -L +20G /dev/vg_storage/lv_data",
-    expectedOutput: `Size of logical volume vg_storage/lv_data changed from 50.00 GiB to 70.00 GiB.
-Logical volume vg_storage/lv_data successfully resized.`
-  },
-  {
-    id: "linux-resize2fs",
-    category: "Linux",
-    name: "Grow Ext4 Filesystem",
-    description: "Expands the Ext4 format structure to occupy the new physical bounds after growing an LVM volume.",
-    syntax: "resize2fs [lv_path]",
-    example: "resize2fs /dev/vg_storage/lv_data",
-    expectedOutput: `resize2fs 1.45.5 (07-Jan-2020)
-Filesystem at /dev/vg_storage/lv_data is mounted on /mnt/data; on-line resizing required
-old_desc_blocks = 7, new_desc_blocks = 9
-The filesystem on /dev/vg_storage/lv_data is now 18350080 (4k) blocks long.`
-  },
-  {
-    id: "linux-xfs-grow",
-    category: "Linux",
-    name: "Grow XFS Filesystem",
-    description: "Expands the XFS format structure to align with newly resized underlying LVM partitions.",
-    syntax: "xfs_growfs [mount_point]",
-    example: "xfs_growfs /mnt/data",
-    expectedOutput: `meta-data=/dev/mapper/vg_storage-lv_data isize=512  agcount=4
-data     =                       bsize=4096   blocks=13107200, imaxpct=25
-         =                       sunit=0      swidth=0 blks
-naming   =version 2              bsize=4096   ascii-ci=0, ftype=1
-log      =internal               bsize=4096   blocks=12800, version=2
-         =                       sectsz=512   sunit=0 blks, lazy-count=1
-realtime =none                   extsz=4096   blocks=0, rtextents=0
-data blocks changed from 13107200 to 18350080`
-  },
-  {
-    id: "linux-multipath",
-    category: "Linux",
-    name: "Check Multipath Path Health",
-    description: "Monitors failover paths and verifies redundancy mapping layout to Fiber Channel target ports.",
-    syntax: "multipath -ll",
-    example: "multipath -ll",
-    expectedOutput: `mpatha (3600a09803830445474244c454e644679) dm-2 NETAPP,LUN C-Mode
-size=2.0T features='1 queue_if_no_path' hwhandler='1 alua' wp=rw
-|-+- policy='service-time 0' prio=50 status=active
-| |- 1:0:0:1 sda 8:0   active ready running
-| \`- 2:0:0:1 sdb 8:16  active ready running`
-  },
-  {
-    id: "linux-wwid",
-    category: "Linux",
-    name: "Retrieve SCSI Disk WWID",
-    description: "Queries device descriptor registries to expose unique disk hardware WWIDs, crucial for matching device maps.",
-    syntax: "/lib/udev/scsi_id --whitelisted --device=[device_path]",
-    example: "/lib/udev/scsi_id --whitelisted --device=/dev/sdb",
-    expectedOutput: "3600a09803830445474244c454e644679"
+    name: "top",
+    description: "Shows live running processes and CPU/memory statistics.",
+    syntax: "top",
+    example: "top",
+    expectedOutput: `top - 14:02:10 up 4 days,  3:12,  1 user,  load average: 0.12, 0.08, 0.05
+Tasks: 210 total,   1 running, 209 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  1.2 us,  0.5 sy,  0.0 ni, 98.3 id,  0.0 wa
+MiB Mem :  16000.4 total,   5910.1 free,   3240.2 used
+   PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  1042 root      20   0  320420  44102  20412 S   1.8   0.3   0:44.12 systemd`
   },
 
   // ==========================================
-  // --- SAN STORAGE COMMANDS ---
+  // --- SAN BASIC COMMANDS ---
   // ==========================================
   {
     id: "san-switchshow",
     category: "SAN",
-    name: "Brocade: Show Switch Status",
-    description: "Displays general hardware indicators, online states, IP configurations, and active port counts on Brocade switches.",
+    name: "switchshow",
+    description: "Displays Brocade switch status and port configurations.",
     syntax: "switchshow",
     example: "switchshow",
     expectedOutput: `switchName:     FC_Switch_A1
 switchState:    Online   
-switchRole:     Principal
 switchDomain:   1
-zoning:         ON (cfg_active_zoneset_1)
 Index Port Address  Media Speed State   Proto
 ============================================
   0    0   010000   id    16G   Online  FC  F-Port  10:00:00:10:9b:1a:2b:3c`
   },
   {
+    id: "san-fabricshow",
+    category: "SAN",
+    name: "fabricshow",
+    description: "Lists available switches joined in the SAN fabric network.",
+    syntax: "fabricshow",
+    example: "fabricshow",
+    expectedOutput: `Switch ID   Worldwide Name          Enet IP Addr    Switch Name
+---------------------------------------------------------------
+1: fffc01   10:00:00:05:33:88:99:aa 192.168.1.10   "FC_Switch_A1"`
+  },
+  {
     id: "san-zoneshow",
     category: "SAN",
-    name: "Brocade: Show Zoning Database",
-    description: "Lists active and defined switch aliases, fabric memberships, zoning groupings, and active config set profiles.",
+    name: "zoneshow",
+    description: "Lists active zoning maps and aliases on the switch.",
     syntax: "zoneshow",
     example: "zoneshow",
-    expectedOutput: `Defined configuration:
- cfg:  cfg_zoneset_1  zone_esx_prod_1
+    expectedOutput: `Active configuration:
+ cfg:  cfg_active_zoneset_1
  zone: zone_esx_prod_1
-       10:00:00:10:9b:1a:2b:3c; 50:0a:09:80:8d:4b:c1:01
-Active configuration:
- cfg:  cfg_active_zoneset_1`
-  },
-  {
-    id: "san-alicreate",
-    category: "SAN",
-    name: "Brocade: Create Member Alias",
-    description: "Creates an alias mapping a human-friendly name to a target WWN descriptor to simplify zoning configurations.",
-    syntax: "alicreate \"[alias_name]\", \"[wwn]\"",
-    example: "alicreate \"hba_esx_prod1\", \"10:00:00:10:9b:1a:2b:3c\"",
-    expectedOutput: "" // Success
-  },
-  {
-    id: "san-zonecreate",
-    category: "SAN",
-    name: "Brocade: Construct Access Zone",
-    description: "Creates a secure fabric zone grouping host aliases and target array port parameters together.",
-    syntax: "zonecreate \"[zone_name]\", \"[member1; member2; ...]\"",
-    example: "zonecreate \"zone_esx_prod_1\", \"hba_esx_prod1; array_port_1a\"",
-    expectedOutput: "" // Success
-  },
-  {
-    id: "san-cfgadd",
-    category: "SAN",
-    name: "Brocade: Add Zone to Configuration",
-    description: "Inserts a newly defined zone map partition layout into an existing zoning database configuration profile.",
-    syntax: "cfgadd \"[cfg_name]\", \"[zone_name]\"",
-    example: "cfgadd \"cfg_zoneset_1\", \"zone_esx_prod_1\"",
-    expectedOutput: "" // Success
-  },
-  {
-    id: "san-cfgenable",
-    category: "SAN",
-    name: "Brocade: Enable Active Configuration",
-    description: "Compiles and enforces a target configuration layout live across the SAN switch fabric.",
-    syntax: "cfgenable \"[cfg_name]\"",
-    example: "cfgenable \"cfg_zoneset_1\"",
-    expectedOutput: `You are about to enable a new zoning configuration.
-This action will replace the active zoning configuration.
-Do you want to enable 'cfg_zoneset_1' (yes, y, no, n): [y]
-Enabling configuration. Done.`
-  },
-  {
-    id: "san-cfgsave",
-    category: "SAN",
-    name: "Brocade: Save Fabric Zoning",
-    description: "Commits current zoning database updates from RAM to switch flash memory storage persistently.",
-    syntax: "cfgsave",
-    example: "cfgsave",
-    expectedOutput: `You are about to save the zoning database permanent changes.
-Do you want to save (yes, y, no, n): [y]
-Saving database. Done.`
+       10:00:00:10:9b:1a:2b:3c; 50:0a:09:80:8d:4b:c1:01`
   },
   {
     id: "san-sfpshow",
     category: "SAN",
-    name: "Brocade: Read Transceiver Diagnostics",
-    description: "Exposes interface optical transceiver details including temperature, voltages, laser transmission levels, and port speeds.",
-    syntax: "sfpshow [port_number]",
+    name: "sfpshow",
+    description: "Displays Brocade transceiver optical signal and power statistics.",
+    syntax: "sfpshow [port_index]",
     example: "sfpshow 1/1",
-    expectedOutput: `Identifier:  3-Pin SFP
-Connector:   LC Connector
-Wavelength:  850 (nm)
-TX Power:    -2.4  dBm (Normal range: -8.0 to 0.0)
-RX Power:    -3.1  dBm (Normal range: -10.0 to 0.0)
-State:       Normal`
+    expectedOutput: `Connector:   LC Connector
+TX Power:    -2.4  dBm (Normal)
+RX Power:    -3.1  dBm (Normal)`
   },
   {
     id: "san-mds-flogi",
     category: "SAN",
-    name: "Cisco MDS: Show Fabric Logins",
-    description: "Queries active switch fabric entry ports to display WWNs, operational speeds, and virtual network IDs.",
+    name: "show flogi database",
+    description: "Displays fabric login registrations on a Cisco MDS switch.",
     syntax: "show flogi database",
     example: "show flogi database",
-    expectedOutput: `---------------------------------------------------------------------------
-INTERFACE  VSAN    FCID           PORT NAME               NODE NAME
+    expectedOutput: `INTERFACE  VSAN    FCID           PORT NAME               NODE NAME
 ---------------------------------------------------------------------------
-fc1/1      10   0x010000  10:00:00:10:9b:1a:2b:3c  20:00:00:10:9b:1a:2b:3c
-fc1/2      10   0x010200  21:00:00:24:ff:8b:4a:12  20:00:00:24:ff:8b:4a:12`
+fc1/1      10   0x010000  10:00:00:10:9b:1a:2b:3c  20:00:00:10:9b:1a:2b:3c`
   },
   {
     id: "san-mds-zoneset",
     category: "SAN",
-    name: "Cisco MDS: Show Active Zoneset",
-    description: "Retrieves details of active zone definitions and VSAN port mappings enforced on a Cisco MDS module.",
+    name: "show zoneset active",
+    description: "Displays Cisco MDS active zoning layouts.",
     syntax: "show zoneset active vsan [vsan_id]",
     example: "show zoneset active vsan 10",
     expectedOutput: `zoneset name zs_prod_vsan10 vsan 10
   zone name z_esx_prod1 vsan 10
-    *fcid 0x010000 [pwwn 10:00:00:10:9b:1a:2b:3c]
-    *fcid 0x010500 [pwwn 50:0a:09:80:8d:4b:c1:01]`
+    *fcid 0x010000 [pwwn 10:00:00:10:9b:1a:2b:3c]`
   },
   {
-    id: "san-fc-host",
+    id: "san-mds-interface",
     category: "SAN",
-    name: "Linux Host: Read HBA WWN Port Status",
-    description: "Displays connected Fiber Channel HBA speed, port state, and WWPN numbers on a Linux host.",
+    name: "show interface brief",
+    description: "Lists operational statuses and speeds of Cisco MDS interfaces.",
+    syntax: "show interface brief",
+    example: "show interface brief",
+    expectedOutput: `Interface  Vsan   Admin  Oper    Speed  Mode
+-------------------------------------------------
+fc1/1      10     up     up      16G    F`
+  },
+  {
+    id: "san-fcinfo",
+    category: "SAN",
+    name: "Get-InitiatorPort",
+    description: "Displays physical Fiber Channel HBA port details on Windows.",
+    syntax: "Get-InitiatorPort",
+    example: "Get-InitiatorPort",
+    expectedOutput: `InstanceName          NodeAddress             PortAddress             ConnectionState
+------------          -----------             -----------             ---------------
+PCI\\VEN_1077...       20000024ff8b4a12        10000024ff8b4a12        Connected`
+  },
+  {
+    id: "san-systool",
+    category: "SAN",
+    name: "systool fc_host",
+    description: "Lists physical FC HBA port state and WWNs on Linux.",
     syntax: "systool -c fc_host -v",
     example: "systool -c fc_host -v",
-    expectedOutput: `Class = "fc_host"
-  Class Device = "host1"
+    expectedOutput: `Class Device = "host1"
     port_name           = "0x21000024ff8b4a12"
-    port_state          = "Online"
-    supported_speeds    = "4 Gbit, 8 Gbit, 16 Gbit"
-    speed               = "16 Gbit"`
+    port_state          = "Online"`
   },
 
   // ==========================================
-  // --- NAS STORAGE COMMANDS ---
+  // --- NAS BASIC COMMANDS ---
   // ==========================================
   {
-    id: "nas-nfs3-mount",
+    id: "nas-mount-nfs",
     category: "NAS",
-    name: "Mount NFS v3 Share",
-    description: "Mounts a remote NFS v3 storage export onto a local directory path with resilient mount options.",
-    syntax: "mount -t nfs -o vers=3,proto=tcp,nolock [nas_ip]:[export_path] [local_path]",
-    example: "mount -t nfs -o vers=3,proto=tcp,nolock 192.168.1.50:/vol/nfs_prod /mnt/nfs",
-    expectedOutput: "" // Success
+    name: "mount nfs",
+    description: "Mounts an NFS network directory from remote storage.",
+    syntax: "mount -t nfs [nas_ip]:[export_path] [local_path]",
+    example: "mount -t nfs 192.168.1.50:/vol/nfs_prod /mnt/nfs",
+    expectedOutput: "" // Runs silently on success
   },
   {
-    id: "nas-nfs4-mount",
+    id: "nas-mount-cifs",
     category: "NAS",
-    name: "Mount NFS v4 Share",
-    description: "Mounts an NFS v4 export folder. Enforces ACL attributes, file locks, and large buffer transmission options.",
-    syntax: "mount -t nfs -o vers=4,rw,hard,intr,rsize=1048576,wsize=1048576 [nas_ip]:[export_path] [local_path]",
-    example: "mount -t nfs -o vers=4,rw,hard,intr,rsize=1048576,wsize=1048576 192.168.1.50:/vol/nfs_prod /mnt/nfs",
-    expectedOutput: "" // Success
-  },
-  {
-    id: "nas-smb-mount",
-    category: "NAS",
-    name: "Mount CIFS / SMB Share",
-    description: "Mounts a Windows-compatible SMB directory onto a Linux local mount path using custom credentials.",
-    syntax: "mount -t cifs -o username=[user],password=[pass],domain=[dom] //[nas_ip]/[share_name] [local_path]",
-    example: "mount -t cifs -o username=nas_admin,password=Secure99,domain=corp //192.168.1.50/cifs_prod /mnt/smb",
-    expectedOutput: "" // Success
+    name: "mount cifs",
+    description: "Mounts a Windows SMB/CIFS directory to a local folder.",
+    syntax: "mount -t cifs -o username=[user],password=[pass] //[nas_ip]/[share] [local_path]",
+    example: "mount -t cifs -o username=nas_user,password=Secret99 //192.168.1.50/cifs_share /mnt/smb",
+    expectedOutput: "" // Runs silently on success
   },
   {
     id: "nas-showmount",
     category: "NAS",
-    name: "List Remote NFS Export Rules",
-    description: "Queries a remote server or NAS storage filer to see which folder exports are available for mounting to this host.",
-    syntax: "showmount -e [nas_ip]",
+    name: "showmount",
+    description: "Lists NFS shares exported from a remote NAS storage server.",
+    syntax: "showmount -e [nas_ip_or_hostname]",
     example: "showmount -e 192.168.1.50",
     expectedOutput: `Export list for 192.168.1.50:
 /vol/nfs_prod       *
 /vol/backup_share   192.168.1.0/24`
   },
   {
-    id: "nas-server-exports",
+    id: "nas-exportfs",
     category: "NAS",
-    name: "Linux NFS Server: View Active Exports",
-    description: "Shows currently active folder exports and authorization parameters configured on a Linux NFS server.",
+    name: "exportfs",
+    description: "Displays shared directory export listings on local NFS server.",
     syntax: "exportfs -v",
     example: "exportfs -v",
-    expectedOutput: `/vol/nfs_prod    192.168.1.10(rw,sync,wdelay,no_root_squash,no_subtree_check)`
+    expectedOutput: `/vol/nfs_prod    192.168.1.10(rw,sync,no_root_squash)`
   },
   {
-    id: "nas-server-reload",
+    id: "nas-smbclient",
     category: "NAS",
-    name: "Linux NFS Server: Reload Exports",
-    description: "Refreshes and syncs the NFS daemon exports tables after changes to the '/etc/exports' file without restarting services.",
-    syntax: "exportfs -ra",
-    example: "exportfs -ra",
-    expectedOutput: "" // Success
+    name: "smbclient",
+    description: "Queries a remote server for available SMB/CIFS share lists.",
+    syntax: "smbclient -L //[server_ip] -U [username]",
+    example: "smbclient -L //192.168.1.50 -U guest",
+    expectedOutput: `Sharename       Type      Comment
+---------       ----      -------
+cifs_prod       Disk      Enterprise Data
+IPC$            IPC       Remote IPC`
   },
   {
-    id: "nas-netapp-svm",
+    id: "nas-ontap-vserver",
     category: "NAS",
-    name: "NetApp ONTAP: Show SVM / Vservers",
-    description: "Lists active Storage Virtual Machines (SVMs) configured on a NetApp cluster, displaying protocols and operational state.",
+    name: "vserver show",
+    description: "Lists Storage Virtual Machines (SVMs) on NetApp ONTAP filer.",
     syntax: "vserver show",
     example: "vserver show",
     expectedOutput: `AdminState  OperationalState  Protocols
@@ -412,123 +296,92 @@ fc1/2      10   0x010200  21:00:00:24:ff:8b:4a:12  20:00:00:24:ff:8b:4a:12`
 running     running           nfs, cifs`
   },
   {
-    id: "nas-netapp-volume",
+    id: "nas-ontap-volume",
     category: "NAS",
-    name: "NetApp ONTAP: Show Volumes",
-    description: "Queries NetApp ONTAP SVMs to list all volumes, aggregate parents, configurations, and disk space usage stats.",
-    syntax: "volume show -vserver [svm_name]",
-    example: "volume show -vserver svm_nas_prod",
-    expectedOutput: `Vserver          Volume       Aggregate    State      Size       Used      Percent
----------------  ------------ ------------ ---------- ---------- --------- -------
-svm_nas_prod     vol_nfs_01   aggr_sas_1   online     1.50TB     923.4GB   60%`
+    name: "volume show",
+    description: "Lists size capacities and states of NetApp ONTAP volumes.",
+    syntax: "volume show",
+    example: "volume show",
+    expectedOutput: `Vserver          Volume       Aggregate    State      Size       Used
+---------------  ------------ ------------ ---------- ---------- ---------
+svm_nas_prod     vol_nfs_01   aggr_sas_1   online     1.50TB     923.4GB`
   },
   {
-    id: "nas-netapp-aggregate",
+    id: "nas-ontap-aggregate",
     category: "NAS",
-    name: "NetApp ONTAP: Show Aggregates",
-    description: "Displays status of physical RAID groups and storage aggregate pools configured on NetApp controller nodes.",
+    name: "storage aggregate show",
+    description: "Lists active RAID aggregated storage pools on NetApp ONTAP.",
     syntax: "storage aggregate show",
     example: "storage aggregate show",
-    expectedOutput: `Aggregate     Size Available Used% State   #Disks  Type      RAID Status
---------- -------- --------- ----- ------- ------  --------  -----------
-aggr_sas_1  8.50TB    2.40TB   71% online      24  sas       raid_dp, normal`
+    expectedOutput: `Aggregate     Size Available Used% State   #Disks  Type
+--------- -------- --------- ----- ------- ------  --------
+aggr_sas_1  8.50TB    2.40TB   71% online      24  sas`
   },
   {
-    id: "nas-netapp-junction",
+    id: "nas-nfsstat",
     category: "NAS",
-    name: "NetApp ONTAP: Show Junction Paths",
-    description: "Lists junctions and mount folders within the SVM volume namespace tree, mapping volume names to NFS path targets.",
-    syntax: "volume show -fields junction-path",
-    example: "volume show -fields junction-path",
-    expectedOutput: `vserver      volume     junction-path
------------  ---------- -------------
-svm_nas_prod vol_nfs_01 /vol/nfs_prod`
+    name: "nfsstat",
+    description: "Displays RPC protocol statistics for active NFS connections.",
+    syntax: "nfsstat",
+    example: "nfsstat",
+    expectedOutput: `Client rpc:
+calls      retrans    authrefrsh
+12402      0          12402`
   },
 
   // ==========================================
-  // --- VMWARE STORAGE COMMANDS ---
+  // --- VMWARE BASIC COMMANDS ---
   // ==========================================
   {
-    id: "vmware-esxcli-adapters",
+    id: "vmware-version",
     category: "VMware",
-    name: "ESXi: List Host HBAs",
-    description: "Lists all storage controller interface adapters (FC, iSCSI, SAS HBAs) detected by the ESXi hypervisor, with driver status.",
+    name: "vmware -v",
+    description: "Displays active VMware ESXi hypervisor software version.",
+    syntax: "vmware -v",
+    example: "vmware -v",
+    expectedOutput: "VMware ESXi 7.0.3 build-18644231"
+  },
+  {
+    id: "vmware-esxcli-vm",
+    category: "VMware",
+    name: "esxcli vm process list",
+    description: "Lists active running virtual machines on the ESXi host.",
+    syntax: "esxcli vm process list",
+    example: "esxcli vm process list",
+    expectedOutput: `VM_Production_01
+   World ID: 2104523
+   Process ID: 0
+   VMX Cartel World ID: 2104522
+   DisplayName: VM_Production_01`
+  },
+  {
+    id: "vmware-esxcli-adapter",
+    category: "VMware",
+    name: "esxcli storage core adapter list",
+    description: "Lists storage controller host bus adapters (HBAs) on ESXi.",
     syntax: "esxcli storage core adapter list",
     example: "esxcli storage core adapter list",
     expectedOutput: `HBA Name  Driver    Link State  UID                   Description
 --------  --------  ----------  --------------------  -----------
-vmhba1    qlnativefc  link-up   fc.20000024ff8b4a12   QLogic QLE2562
-vmhba64   iscsi_vmk   link-up   iscsi.vmhba64         Software iSCSI`
+vmhba1    qlnativefc  link-up   fc.20000024ff8b4a12   QLogic QLE2562`
   },
   {
-    id: "vmware-esxcli-devices",
+    id: "vmware-esxcli-device",
     category: "VMware",
-    name: "ESXi: List Physical LUN Devices",
-    description: "Lists all physical SCSI/FC LUN volumes mapped to the ESXi host, displaying VMkernel hardware paths and device IDs.",
+    name: "esxcli storage core device list",
+    description: "Lists LUN volumes and hardware disk identifiers.",
     syntax: "esxcli storage core device list",
     example: "esxcli storage core device list",
     expectedOutput: `naa.600a09803830445474244c454e644679
    Display Name: NETAPP Fibre Channel Disk
    Size: 2097152MB
-   Multipath Plugin: NMP
-   Status: on
    Is SSD: true`
-  },
-  {
-    id: "vmware-esxcli-extents",
-    category: "VMware",
-    name: "ESXi: Show VMFS Extent Layouts",
-    description: "Lists partition extent structures mapping underlying raw storage LUNs to named VMFS datastore structures.",
-    syntax: "esxcli storage vmfs extent list",
-    example: "esxcli storage vmfs extent list",
-    expectedOutput: `Volume Name    VMFS UUID                            Extent Number  Device Name
--------------  -----------------------------------  -------------  ------------------------------------
-datastore1     5e384c2a-901d40c2-b9cf-1e9a7dfb2e81              0  naa.600a09803830445474244c454e644679:1`
-  },
-  {
-    id: "vmware-esxcli-rescan",
-    category: "VMware",
-    name: "ESXi: Rescan HBAs & Storage Adapters",
-    description: "Triggers a hypervisor adaptors rescan to discover new LUNs, target paths, and refresh mounted datastore records.",
-    syntax: "esxcli storage core adapter rescan --all",
-    example: "esxcli storage core adapter rescan --all",
-    expectedOutput: "" // Success
-  },
-  {
-    id: "vmware-esxcli-paths",
-    category: "VMware",
-    name: "ESXi: Display Multipath Path States",
-    description: "Lists individual Fibre Channel/iSCSI pathway links status mapping targets to active storage controllers.",
-    syntax: "esxcli storage nmp device list",
-    example: "esxcli storage nmp device list",
-    expectedOutput: `naa.600a09803830445474244c454e644679
-   Path Selection Policy: VMW_PSP_RR
-   Path Selection Policy Policy Config: {policy=rr,iops=1000}
-   Working Paths: vmhba1:C0:T0:L1, vmhba2:C0:T0:L1`
-  },
-  {
-    id: "vmware-esxcli-psp",
-    category: "VMware",
-    name: "ESXi: Set Path Policy (Round Robin)",
-    description: "Changes the storage path policy of a LUN device to Round Robin to distribute active I/O traffic across all active channels.",
-    syntax: "esxcli storage nmp device set --device [naa_id] --path-policy VMW_PSP_RR",
-    example: "esxcli storage nmp device set --device naa.600a09803830445474244c454e644679 --path-policy VMW_PSP_RR",
-    expectedOutput: "" // Success
-  },
-  {
-    id: "vmware-esxcli-volume-mount",
-    category: "VMware",
-    name: "ESXi: Mount VMFS Datastore",
-    description: "Mounts an existing unmounted VMFS volume partition snapshot onto the ESXi host using its label name.",
-    syntax: "esxcli storage vmfs volume mount -l \"[datastore_label]\"",
-    example: "esxcli storage vmfs volume mount -l \"datastore_prod_01\"",
-    expectedOutput: "" // Success
   },
   {
     id: "vmware-esxcli-volume-list",
     category: "VMware",
-    name: "ESXi: List Mounted VMFS Datastores",
-    description: "Lists all formatted and active VMFS cluster datastores currently mounted on the ESXi node.",
+    name: "esxcli storage vmfs volume list",
+    description: "Lists VMFS volume datastores currently mounted on host.",
     syntax: "esxcli storage vmfs volume list",
     example: "esxcli storage vmfs volume list",
     expectedOutput: `VMFS UUID                            Volume Name       Extent Number  Mount Point
@@ -536,141 +389,266 @@ datastore1     5e384c2a-901d40c2-b9cf-1e9a7dfb2e81              0  naa.600a09803
 5e384c2a-901d40c2-b9cf-1e9a7dfb2e81  datastore_prod_01             0  /vmfs/volumes/datastore_prod_01`
   },
   {
-    id: "vmware-vmkfstools-clone",
+    id: "vmware-esxcli-nfs-list",
     category: "VMware",
-    name: "ESXi: Clone Virtual Disk (Thin)",
-    description: "Copies virtual disk storage structures and converts provisioning properties (e.g. Thick disk to space-saving Thin format).",
-    syntax: "vmkfstools -i [source_vmdk] -d thin [destination_vmdk]",
-    example: "vmkfstools -i /vmfs/volumes/ds01/VM1/disk.vmdk -d thin /vmfs/volumes/ds02/VM1/disk_clone.vmdk",
-    expectedOutput: `Destination disk format: VMFS thin-provisioned
-Cloning disk '/vmfs/volumes/ds01/VM1/disk.vmdk'...
-Clone: 100% done.`
-  },
-  {
-    id: "vmware-nfs-list",
-    category: "VMware",
-    name: "ESXi: Show NFS Mount details",
-    description: "Lists all remote NAS NFS shares configured and mounted as network datastores on the ESXi platform.",
+    name: "esxcli storage nfs list",
+    description: "Lists NFS network datastores configured on host.",
     syntax: "esxcli storage nfs list",
     example: "esxcli storage nfs list",
     expectedOutput: `Mount Class  Mounted  Host          Share          Share Name
 -----------  -------  ------------  -------------  ----------
 true         true     192.168.1.50  /vol/nfs_prod  nfs_datastore_01`
   },
+  {
+    id: "vmware-esxcli-psp",
+    category: "VMware",
+    name: "esxcli storage nmp device list",
+    description: "Displays active multipathing path policy configurations.",
+    syntax: "esxcli storage nmp device list",
+    example: "esxcli storage nmp device list",
+    expectedOutput: `naa.600a09803830445474244c454e644679
+   Path Selection Policy: VMW_PSP_RR`
+  },
+  {
+    id: "vmware-vmkfstools",
+    category: "VMware",
+    name: "vmkfstools",
+    description: "Clones virtual disk storage files into thin formats.",
+    syntax: "vmkfstools -i [source_vmdk] -d thin [destination_vmdk]",
+    example: "vmkfstools -i disk.vmdk -d thin disk_clone.vmdk",
+    expectedOutput: `Destination disk format: VMFS thin-provisioned
+Cloning disk 'disk.vmdk'...
+Clone: 100% done.`
+  },
 
   // ==========================================
-  // --- POWERSHELL STORAGE COMMANDS ---
+  // --- POWERSHELL BASIC COMMANDS (USER SPECIFIED) ---
   // ==========================================
   {
-    id: "powershell-getdisk",
+    id: "powershell-get-help",
     category: "PowerShell",
-    name: "Windows: List Disk Devices",
-    description: "Exposes all connected storage drives with system indexes, partition layouts (GPT/MBR), and health statuses.",
-    syntax: "Get-Disk",
-    example: "Get-Disk",
-    expectedOutput: `Number Friendly Name             HealthStatus         OperationalStatus      Total Size Partition Style
------- -------------             ------------         -----------------      ---------- ---------------
-0      SAMSUNG NVMe SSD          Healthy              Online                  476.94 GB GPT            
-1      NETAPP LUN Storage        Healthy              Online                     2.00 TB GPT`
-  },
-  {
-    id: "powershell-partition-list",
-    category: "PowerShell",
-    name: "Windows: Show Partition Layouts",
-    description: "Exposes detailed partition boundaries and assigned volume drive letters for a targeted physical disk index.",
-    syntax: "Get-Partition -DiskNumber [disk_index]",
-    example: "Get-Partition -DiskNumber 1",
-    expectedOutput: `   DiskPath: \\\\?\\PhysicalDrive1
+    name: "Get-Help",
+    description: "Displays help for commands.",
+    syntax: "Get-Help [command_name]",
+    example: "Get-Help Get-Process",
+    expectedOutput: `NAME
+    Get-Process
 
-PartitionNumber  DriveLetter Offset                                       Size Type
----------------  ----------- ------                                       ---- ----
-1                E           1048576                                   2.00 TB Basic`
+SYNTAX
+    Get-Process [[-Name] <string[]>] [-ComputerName <string[]>] [<CommonParameters>]`
   },
   {
-    id: "powershell-initdisk",
+    id: "powershell-get-command",
     category: "PowerShell",
-    name: "Windows: Initialize Raw Disk",
-    description: "Prepares raw uninitialized offline drives for partition layouts, configuring GPT tables.",
-    syntax: "Initialize-Disk -Number [disk_index] -PartitionStyle GPT",
-    example: "Initialize-Disk -Number 1 -PartitionStyle GPT",
-    expectedOutput: "" // Success
+    name: "Get-Command",
+    description: "Lists available commands.",
+    syntax: "Get-Command",
+    example: "Get-Command",
+    expectedOutput: `CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Cmdlet          Get-Command                                        7.0.0.0    Microsoft.PowerShell.Core
+Cmdlet          Get-Process                                        7.0.0.0    Microsoft.PowerShell.Core`
   },
   {
-    id: "powershell-setdisk-online",
+    id: "powershell-get-process",
     category: "PowerShell",
-    name: "Windows: Set Disk Status Online",
-    description: "Brings an offline, newly attached SAN or local drive into an active Online operating state.",
-    syntax: "Set-Disk -Number [disk_index] -IsOffline $false",
-    example: "Set-Disk -Number 1 -IsOffline $false",
-    expectedOutput: "" // Success
+    name: "Get-Process",
+    description: "Shows running processes.",
+    syntax: "Get-Process",
+    example: "Get-Process",
+    expectedOutput: ` Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName
+ -------  ------    -----      -----     ------     --  -- -----------
+     410      24    32410      48120       1.20   1044   1 notepad`
   },
   {
-    id: "powershell-cleardisk",
+    id: "powershell-stop-process",
     category: "PowerShell",
-    name: "Windows: Wipe Disk Data & Layouts",
-    description: "Destroys all partition blocks, data segments, and structure labels on a targeted drive to restore it to raw state.",
-    syntax: "Clear-Disk -Number [disk_index] -RemoveData -Confirm:$false",
-    example: "Clear-Disk -Number 1 -RemoveData -Confirm:$false",
-    expectedOutput: "" // Success
+    name: "Stop-Process",
+    description: "Stops a process.",
+    syntax: "Stop-Process -Name [process_name]",
+    example: "Stop-Process -Name notepad",
+    expectedOutput: "" // Runs silently on success
   },
   {
-    id: "powershell-newpartition",
+    id: "powershell-get-service",
     category: "PowerShell",
-    name: "Windows: Create Volume Partition",
-    description: "Allocates partition blocks on an initialized disk, assigning the next available drive letter automatically.",
-    syntax: "New-Partition -DiskNumber [disk_index] -UseMaximumSize -AssignDriveLetter",
-    example: "New-Partition -DiskNumber 1 -UseMaximumSize -AssignDriveLetter",
-    expectedOutput: `   DiskPath: \\\\?\\PhysicalDrive1
+    name: "Get-Service",
+    description: "Lists Windows services.",
+    syntax: "Get-Service",
+    example: "Get-Service",
+    expectedOutput: `Status      Name               DisplayName
+------      ----               -----------
+Running     Spooler            Print Spooler
+Stopped     wuauserv           Windows Update`
+  },
+  {
+    id: "powershell-start-service",
+    category: "PowerShell",
+    name: "Start-Service",
+    description: "Starts a service.",
+    syntax: "Start-Service -Name [service_name]",
+    example: "Start-Service -Name Spooler",
+    expectedOutput: "" // Runs silently on success
+  },
+  {
+    id: "powershell-stop-service",
+    category: "PowerShell",
+    name: "Stop-Service",
+    description: "Stops a service.",
+    syntax: "Stop-Service -Name [service_name]",
+    example: "Stop-Service -Name Spooler",
+    expectedOutput: "" // Runs silently on success
+  },
+  {
+    id: "powershell-get-childitem",
+    category: "PowerShell",
+    name: "Get-ChildItem",
+    description: "Lists files and folders.",
+    syntax: "Get-ChildItem [directory_path]",
+    example: "Get-ChildItem C:\\Users",
+    expectedOutput: `    Directory: C:\\Users
 
-PartitionNumber  DriveLetter Offset                                       Size Type
----------------  ----------- ------                                       ---- ----
-1                E           1048576                                   2.00 TB Basic`
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         7/01/2026   6:00 PM                GoudaHam`
   },
   {
-    id: "powershell-formatvol-ntfs",
+    id: "powershell-set-location",
     category: "PowerShell",
-    name: "Windows: Format NTFS Volume",
-    description: "Applies the standard NTFS file allocation tables to a partition, setting storage volume labels.",
-    syntax: "Format-Volume -DriveLetter [letter] -FileSystem NTFS -NewFileSystemLabel \"[label]\"",
-    example: "Format-Volume -DriveLetter E -FileSystem NTFS -NewFileSystemLabel \"DataStore_01\"",
-    expectedOutput: `DriveLetter FileSystemLabel FileSystem DriveType HealthStatus SizeRemaining      Size
------------ --------------- ---------- --------- ------------ -------------      ----
-E           DataStore_01    NTFS       Fixed     Healthy            1.99 TB   2.00 TB`
+    name: "Set-Location",
+    description: "Changes directory.",
+    syntax: "Set-Location [directory_path]",
+    example: "Set-Location C:\\Temp",
+    expectedOutput: "" // Runs silently on success
   },
   {
-    id: "powershell-formatvol-refs",
+    id: "powershell-new-item",
     category: "PowerShell",
-    name: "Windows: Format ReFS Volume",
-    description: "Formats a partition using the Resilient File System (ReFS), designed for large virtual disks and SQL datasets.",
-    syntax: "Format-Volume -DriveLetter [letter] -FileSystem ReFS -NewFileSystemLabel \"[label]\"",
-    example: "Format-Volume -DriveLetter F -FileSystem ReFS -NewFileSystemLabel \"HyperV_VMs\"",
-    expectedOutput: `DriveLetter FileSystemLabel FileSystem DriveType HealthStatus SizeRemaining      Size
------------ --------------- ---------- --------- ------------ -------------      ----
-F           HyperV_VMs      ReFS       Fixed     Healthy            1.99 TB   2.00 TB`
+    name: "New-Item",
+    description: "Creates a file or folder.",
+    syntax: "New-Item [item_name] -ItemType [File/Directory]",
+    example: "New-Item test.txt -ItemType File",
+    expectedOutput: `    Directory: C:\\Temp
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         7/01/2026   7:00 PM              0 test.txt`
   },
   {
-    id: "powershell-getvolume",
+    id: "powershell-copy-item",
     category: "PowerShell",
-    name: "Windows: Read Volume Metrics",
-    description: "Displays allocation capacities, remaining free space, file formats, and health conditions across all volumes.",
-    syntax: "Get-Volume",
-    example: "Get-Volume",
-    expectedOutput: `DriveLetter FileSystemLabel FileSystem DriveType HealthStatus SizeRemaining      Size
------------ --------------- ---------- --------- ------------ -------------      ----
-C           OS              NTFS       Fixed     Healthy          120.45 GB 476.10 GB
-E           DataStore_01    NTFS       Fixed     Healthy            1.99 TB   2.00 TB`
+    name: "Copy-Item",
+    description: "Copies files or folders.",
+    syntax: "Copy-Item [source] [destination]",
+    example: "Copy-Item file.txt D:\\Backup",
+    expectedOutput: "" // Runs silently on success
   },
   {
-    id: "powershell-physicaldisk",
+    id: "powershell-move-item",
     category: "PowerShell",
-    name: "Windows: Get Physical Hard Drive Status",
-    description: "Exposes health metrics, hardware bus interfaces (SAS, NVMe, SATA), media formats (HDD, SSD), and connection statuses.",
-    syntax: "Get-PhysicalDisk",
-    example: "Get-PhysicalDisk",
-    expectedOutput: `Number Friendly Name        SerialNumber  MediaType CanPool HealthStatus OperationalStatus Size
------- -------------        ------------  --------- ------- ------------ ----------------- ----
-0      SAMSUNG SSD          S401NX0N418   SSD       False   Healthy      Online            476 GB
-1      NETAPP LUN           83044547424   SSD       True    Healthy      Online            2.00 TB`
+    name: "Move-Item",
+    description: "Moves files or folders.",
+    syntax: "Move-Item [source] [destination]",
+    example: "Move-Item file.txt D:\\Docs",
+    expectedOutput: "" // Runs silently on success
+  },
+  {
+    id: "powershell-remove-item",
+    category: "PowerShell",
+    name: "Remove-Item",
+    description: "Deletes files or folders.",
+    syntax: "Remove-Item [item_path]",
+    example: "Remove-Item test.txt",
+    expectedOutput: "" // Runs silently on success
+  },
+  {
+    id: "powershell-rename-item",
+    category: "PowerShell",
+    name: "Rename-Item",
+    description: "Renames a file or folder.",
+    syntax: "Rename-Item [old_path] [new_name]",
+    example: "Rename-Item old.txt new.txt",
+    expectedOutput: "" // Runs silently on success
+  },
+  {
+    id: "powershell-get-content",
+    category: "PowerShell",
+    name: "Get-Content",
+    description: "Reads a file.",
+    syntax: "Get-Content [file_path]",
+    example: "Get-Content notes.txt",
+    expectedOutput: "Learning storage commands is fun!"
+  },
+  {
+    id: "powershell-set-content",
+    category: "PowerShell",
+    name: "Set-Content",
+    description: "Writes content to a file.",
+    syntax: "Set-Content [file_path] [text_content]",
+    example: "Set-Content notes.txt \"Hello\"",
+    expectedOutput: "" // Runs silently on success
+  },
+  {
+    id: "powershell-add-content",
+    category: "PowerShell",
+    name: "Add-Content",
+    description: "Appends content to a file.",
+    syntax: "Add-Content [file_path] [text_content]",
+    example: "Add-Content notes.txt \"World\"",
+    expectedOutput: "" // Runs silently on success
+  },
+  {
+    id: "powershell-clear-host",
+    category: "PowerShell",
+    name: "Clear-Host",
+    description: "Clears the console.",
+    syntax: "Clear-Host (or 'cls')",
+    example: "cls",
+    expectedOutput: "" // Screen is cleared
+  },
+  {
+    id: "powershell-get-date",
+    category: "PowerShell",
+    name: "Get-Date",
+    description: "Displays current date and time.",
+    syntax: "Get-Date",
+    example: "Get-Date",
+    expectedOutput: "Wednesday, July 1, 2026 7:55:52 PM"
+  },
+  {
+    id: "powershell-get-location",
+    category: "PowerShell",
+    name: "Get-Location",
+    description: "Shows current directory.",
+    syntax: "Get-Location",
+    example: "Get-Location",
+    expectedOutput: `Path
+----
+C:\\Temp`
+  },
+  {
+    id: "powershell-get-history",
+    category: "PowerShell",
+    name: "Get-History",
+    description: "Shows command history.",
+    syntax: "Get-History",
+    example: "Get-History",
+    expectedOutput: `  Id CommandLine
+  -- -----------
+   1 Get-Process
+   2 cls`
+  },
+  {
+    id: "powershell-get-computerinfo",
+    category: "PowerShell",
+    name: "Get-ComputerInfo",
+    description: "Displays system information.",
+    syntax: "Get-ComputerInfo",
+    example: "Get-ComputerInfo",
+    expectedOutput: `WindowsVersion             : 2009
+WindowsProductName         : Windows 10 Enterprise
+OSArchitecture             : 64-bit
+CsProcessors               : {Intel(R) Core(TM) i7...}`
   }
 ];
 

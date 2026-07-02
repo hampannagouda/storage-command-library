@@ -75,8 +75,8 @@
         <h3 id="instructions-title" class="section-title">Beginner Tips</h3>
         <ul class="tips-list">
           <li>Select a category or search to narrow down the list.</li>
-          <li>Copy commands instantly using the copy buttons.</li>
-          <li>Click a row or details icon to view working examples and expected terminal outputs.</li>
+          <li>Copy commands instantly using the copy buttons in the table columns.</li>
+          <li>All commands, purposes, and examples are directly visible.</li>
         </ul>
       </section>
     </aside>
@@ -86,7 +86,7 @@
       <header class="main-header">
         <div class="header-left">
           <h1 class="page-title">Storage Commands Sheet <span class="badge" id="category-badge">All</span></h1>
-          <p class="page-description">Essential storage operations paired with their operational purpose.</p>
+          <p class="page-description">Basic commands matching their operational purposes for beginners.</p>
         </div>
       </header>
 
@@ -97,21 +97,21 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" id="search-input" placeholder="Search commands, syntax, or purpose (e.g. initialize disk, nfs, mount)..." aria-label="Search command library">
+          <input type="text" id="search-input" placeholder="Search commands, syntax, or purpose (e.g. ls, copy-item, mount)..." aria-label="Search command library">
           <button id="btn-clear-search" class="clear-search-btn" aria-label="Clear search" style="display: none;">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
         </div>
       </section>
 
-      <!-- Cheatsheet Layout -->
+      <!-- Cheatsheet Table Layout -->
       <section class="cheatsheet-section" aria-label="Commands Cheatsheet">
         <div class="cheatsheet-container">
           <div class="cheatsheet-header-row">
             <div class="col-head col-command">Command & Syntax</div>
+            <div class="col-head col-purpose">Purpose</div>
+            <div class="col-head col-example">Working Example</div>
             <div class="col-head col-category">Category</div>
-            <div class="col-head col-purpose">Purpose / Description</div>
-            <div class="col-head col-action">Actions</div>
           </div>
           <div id="cheatsheet-rows" class="cheatsheet-rows">
             <!-- Dynamically populated rows -->

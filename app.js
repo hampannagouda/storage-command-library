@@ -27,7 +27,7 @@ const counts = {
   PowerShell: document.getElementById("count-powershell")
 };
 
-// Glow color mapping for dynamic backgrounds
+// Glow color mapping for dynamic backgrounds (soft light modes)
 const GLOW_COLORS = {
   all: "rgba(75, 107, 245, 0.05)",
   Linux: "rgba(56, 189, 248, 0.15)",
@@ -115,8 +115,8 @@ function renderCheatsheet() {
     emptyState.style.display = "none";
 
     filtered.forEach(cmd => {
-      const rowWrapper = createCheatsheetRow(cmd);
-      cheatsheetRows.appendChild(rowWrapper);
+      const row = createCheatsheetRow(cmd);
+      cheatsheetRows.appendChild(row);
     });
   }
 
@@ -136,110 +136,60 @@ function updateBackgroundGlow() {
 
 // Create Cheatsheet Row DOM element
 function createCheatsheetRow(cmd) {
-  const wrapper = document.createElement("div");
-  wrapper.className = "cheatsheet-row-wrapper";
-  wrapper.setAttribute("data-cat", cmd.category);
+  const row = document.createElement("div");
+  row.className = "cheatsheet-row";
+  row.setAttribute("data-cat", cmd.category);
   
   const badgeClass = cmd.category.toLowerCase();
   
-  // Format output text block
-  let outputHTML = `<div class="output-terminal">[Command runs silently on success]</div>`;
-  if (cmd.expectedOutput && cmd.expectedOutput.trim() !== "") {
-    outputHTML = `<pre class="output-terminal"><code>${escapeHTML(cmd.expectedOutput)}</code></pre>`;
-  }
-
-  wrapper.innerHTML = `
-    <div class="cheatsheet-row" data-cat="${cmd.category}">
-      
-      <!-- Column 1: Command & Syntax -->
-      <div class="col-command">
-        <div class="syntax-code-wrapper">
-          <code>${escapeHTML(cmd.syntax)}</code>
-          <button class="btn-row-copy" data-copy-text="${escapeHTML(cmd.syntax)}" title="Copy syntax command">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-      
-      <!-- Column 2: Category Badge -->
-      <div class="col-category">
-        <span class="category-tag ${badgeClass}">${escapeHTML(cmd.category)}</span>
-      </div>
-      
-      <!-- Column 3: Purpose & Description -->
-      <div class="col-purpose">
-        <h3 class="cmd-title-name">${escapeHTML(cmd.name)}</h3>
-        <p class="cmd-purpose-text">${escapeHTML(cmd.description)}</p>
-      </div>
-      
-      <!-- Column 4: Expansion Button -->
-      <div class="col-action">
-        <button class="btn-expand" aria-label="Expand details" aria-expanded="false">
-          <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
+  row.innerHTML = `
+    <!-- Column 1: Command & Syntax -->
+    <div class="col-command">
+      <span class="cmd-title-name">${escapeHTML(cmd.name)}</span>
+      <div class="syntax-code-wrapper">
+        <code>${escapeHTML(cmd.syntax)}</code>
+        <button class="btn-row-copy" data-copy-text="${escapeHTML(cmd.syntax)}" title="Copy syntax to clipboard">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
         </button>
       </div>
-
     </div>
-
-    <!-- Expansion Details Panel -->
-    <div class="cheatsheet-details-panel" aria-hidden="true">
-      <div class="details-content">
-        
-        <div class="details-block">
-          <span class="details-block-title">Working Example</span>
-          <div class="example-code-wrapper">
-            <code>${escapeHTML(cmd.example)}</code>
-            <button class="btn-row-copy" data-copy-text="${escapeHTML(cmd.example)}" title="Copy example command">
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="details-block">
-          <span class="details-block-title">Expected Output</span>
-          ${outputHTML}
-        </div>
-
+    
+    <!-- Column 2: Purpose -->
+    <div class="col-purpose">
+      ${escapeHTML(cmd.description)}
+    </div>
+    
+    <!-- Column 3: Working Example -->
+    <div class="col-example">
+      <div class="example-code-wrapper">
+        <code>${escapeHTML(cmd.example)}</code>
+        <button class="btn-row-copy" data-copy-text="${escapeHTML(cmd.example)}" title="Copy example to clipboard">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
       </div>
+    </div>
+    
+    <!-- Column 4: Category Badge -->
+    <div class="col-category">
+      <span class="category-tag ${badgeClass}">${escapeHTML(cmd.category)}</span>
     </div>
   `;
 
-  // Attach interactive toggle events
-  const mainRow = wrapper.querySelector(".cheatsheet-row");
-  const expandBtn = wrapper.querySelector(".btn-expand");
-  const detailsPanel = wrapper.querySelector(".cheatsheet-details-panel");
-
-  const toggleExpand = (e) => {
-    // Avoid expanding if user clicks on copy button
-    if (e.target.closest(".btn-row-copy")) {
-      return;
-    }
-
-    const isExpanded = wrapper.classList.toggle("expanded");
-    expandBtn.setAttribute("aria-expanded", isExpanded ? "true" : "false");
-    detailsPanel.setAttribute("aria-hidden", isExpanded ? "false" : "true");
-  };
-
-  mainRow.addEventListener("click", toggleExpand);
-
   // Attach copy listeners
-  wrapper.querySelectorAll(".btn-row-copy").forEach(btn => {
+  row.querySelectorAll(".btn-row-copy").forEach(btn => {
     btn.addEventListener("click", (e) => {
-      e.stopPropagation(); // Avoid triggering row expansion
       const textToCopy = btn.getAttribute("data-copy-text");
       copyToClipboard(textToCopy, btn);
     });
   });
 
-  return wrapper;
+  return row;
 }
 
 // Utility: Escape HTML
@@ -273,10 +223,6 @@ function copyToClipboard(text, buttonElement) {
   const showSuccessFeedback = () => {
     buttonElement.classList.add("copied");
     const originalHTML = buttonElement.innerHTML;
-    
-    // Choose dynamic color based on theme
-    const row = buttonElement.closest(".cheatsheet-row") || buttonElement.closest(".cheatsheet-row-wrapper");
-    const category = row ? row.getAttribute("data-cat") : "Linux";
     
     // Success tick animation
     buttonElement.innerHTML = `
