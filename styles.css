@@ -2,45 +2,80 @@
    DESIGN SYSTEM & CONSTANTS (Light Mode Cheatsheet)
    ========================================================================== */
 :root {
-  /* Color Palette - Clean Light Mode */
-  --bg-app: #f8fafc;        /* slate-50 */
-  --bg-sidebar: #ffffff;    /* pure white */
-  --bg-card: #ffffff;       /* pure white */
-  --bg-input: #f1f5f9;      /* slate-100 */
-  --border-dim: #e2e8f0;    /* slate-200 */
-  --border-focus: #4b6bf5;   /* active blue */
+  /* Color Palette - Default Premium Dark Mode */
+  --bg-app: #0b0f19;
+  --bg-sidebar: #111827;
+  --bg-card: #151c2c;
+  --bg-input: #1e293b;
+  --border-dim: #223147;
+  --border-focus: #6366f1;
   
-  --text-main: #0f172a;     /* slate-900 */
-  --text-muted: #475569;    /* slate-600 */
-  --text-dark: #94a3b8;     /* slate-400 */
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --text-dark: #6b7280;
   
-  --primary: #4b6bf5;
-  --primary-hover: #3b56c8;
-  --primary-glow: rgba(75, 107, 245, 0.1);
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-glow: rgba(99, 102, 241, 0.15);
   
   --success: #10b981;
   --danger: #ef4444;
   --warning: #f59e0b;
   
-  /* Category Badge Colors (High-Contrast Light Mode) */
-  --color-linux: #0284c7;       /* sky-600 */
-  --color-san: #7c3aed;         /* violet-600 */
-  --color-nas: #059669;         /* emerald-600 */
-  --color-vmware: #ea580c;      /* orange-600 */
-  --color-powershell: #2563eb;  /* blue-600 */
+  /* Category Colors */
+  --color-linux: #38bdf8;
+  --color-san: #c084fc;
+  --color-nas: #34d399;
+  --color-vmware: #fb923c;
+  --color-powershell: #60a5fa;
+  --color-cloud: #facc15;
+  --color-containers: #f43f5e;
   
-  /* Dynamic Background Glow Variable - Soft Radial for Light Mode */
-  --glow-color: rgba(75, 107, 245, 0.05);
+  --glow-color: rgba(99, 102, 241, 0.08);
   
   /* Transitions */
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   
-  /* Shadow Systems */
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 15px var(--primary-glow);
+}
+
+.theme-light {
+  /* Color Palette - Clean Light Mode */
+  --bg-app: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f1f5f9;
+  --border-dim: #e2e8f0;
+  --border-focus: #4b6bf5;
+  
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-dark: #94a3b8;
+  
+  --primary: #4b6bf5;
+  --primary-hover: #3b56c8;
+  --primary-glow: rgba(75, 107, 245, 0.1);
+  
+  /* Category Colors */
+  --color-linux: #0284c7;
+  --color-san: #7c3aed;
+  --color-nas: #059669;
+  --color-vmware: #ea580c;
+  --color-powershell: #2563eb;
+  --color-cloud: #d97706;
+  --color-containers: #db2777;
+  
+  --glow-color: rgba(75, 107, 245, 0.05);
+  
+  /* Shadows */
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.02);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
-  --shadow-glow: 0 0 15px var(--primary-glow);
 }
 
 /* ==========================================================================
@@ -217,6 +252,8 @@ body::before {
 .category-btn.active[data-category="NAS"] { border-color: rgba(52, 211, 153, 0.4); background-color: rgba(52, 211, 153, 0.08); color: var(--color-nas); }
 .category-btn.active[data-category="VMware"] { border-color: rgba(251, 146, 60, 0.4); background-color: rgba(251, 146, 60, 0.08); color: var(--color-vmware); }
 .category-btn.active[data-category="PowerShell"] { border-color: rgba(96, 165, 250, 0.4); background-color: rgba(96, 165, 250, 0.08); color: var(--color-powershell); }
+.category-btn.active[data-category="Cloud"] { border-color: rgba(250, 204, 21, 0.4); background-color: rgba(250, 204, 21, 0.08); color: var(--color-cloud); }
+.category-btn.active[data-category="Containers"] { border-color: rgba(244, 63, 94, 0.4); background-color: rgba(244, 63, 94, 0.08); color: var(--color-containers); }
 
 .cat-count {
   font-size: 0.75rem;
@@ -237,6 +274,8 @@ body::before {
 .category-btn.active[data-category="NAS"] .cat-count { border-color: var(--color-nas); color: var(--color-nas); }
 .category-btn.active[data-category="VMware"] .cat-count { border-color: var(--color-vmware); color: var(--color-vmware); }
 .category-btn.active[data-category="PowerShell"] .cat-count { border-color: var(--color-powershell); color: var(--color-powershell); }
+.category-btn.active[data-category="Cloud"] .cat-count { border-color: var(--color-cloud); color: var(--color-cloud); }
+.category-btn.active[data-category="Containers"] .cat-count { border-color: var(--color-containers); color: var(--color-containers); }
 
 /* Instructions panel in sidebar */
 .instructions-panel {
@@ -314,6 +353,8 @@ body::before {
 .badge.nas { border-color: var(--color-nas); background: rgba(52, 211, 153, 0.15); color: var(--color-nas); }
 .badge.vmware { border-color: var(--color-vmware); background: rgba(251, 146, 60, 0.15); color: var(--color-vmware); }
 .badge.powershell { border-color: var(--color-powershell); background: rgba(96, 165, 250, 0.15); color: var(--color-powershell); }
+.badge.cloud { border-color: var(--color-cloud); background: rgba(250, 204, 21, 0.15); color: var(--color-cloud); }
+.badge.containers { border-color: var(--color-containers); background: rgba(244, 63, 94, 0.15); color: var(--color-containers); }
 
 .page-description {
   color: var(--text-muted);
@@ -420,7 +461,7 @@ body::before {
 
 /* Flat column grid layout: Command, Purpose, Example, Category */
 .cheatsheet-header-row,
-.cheatsheet-row {
+.row-main {
   display: grid;
   grid-template-columns: 240px 1fr 280px 110px;
   gap: 1.5rem;
@@ -444,16 +485,17 @@ body::before {
 
 /* Data Row */
 .cheatsheet-row {
-  padding: 1.25rem 1.5rem;
   border-bottom: 1px solid var(--border-dim);
   transition: background-color var(--transition-fast);
+  display: flex;
+  flex-direction: column;
 }
 
 .cheatsheet-row:last-child {
   border-bottom: none;
 }
 
-.cheatsheet-row:hover {
+.row-main:hover {
   background-color: var(--bg-app);
 }
 
@@ -502,6 +544,8 @@ body::before {
 .cheatsheet-row[data-cat="NAS"] .syntax-code-wrapper code { color: var(--color-nas); }
 .cheatsheet-row[data-cat="VMware"] .syntax-code-wrapper code { color: var(--color-vmware); }
 .cheatsheet-row[data-cat="PowerShell"] .syntax-code-wrapper code { color: var(--color-powershell); }
+.cheatsheet-row[data-cat="Cloud"] .syntax-code-wrapper code { color: var(--color-cloud); }
+.cheatsheet-row[data-cat="Containers"] .syntax-code-wrapper code { color: var(--color-containers); }
 
 .example-code-wrapper code {
   color: var(--text-main);
@@ -561,11 +605,13 @@ body::before {
   letter-spacing: 0.5px;
 }
 
-.category-tag.linux { background: rgba(2, 132, 199, 0.08); color: var(--color-linux); }
-.category-tag.san { background: rgba(124, 58, 237, 0.08); color: var(--color-san); }
-.category-tag.nas { background: rgba(5, 150, 105, 0.08); color: var(--color-nas); }
-.category-tag.vmware { background: rgba(234, 88, 12, 0.08); color: var(--color-vmware); }
-.category-tag.powershell { background: rgba(37, 99, 235, 0.08); color: var(--color-powershell); }
+.category-tag.linux { background: rgba(56, 189, 248, 0.08); color: var(--color-linux); }
+.category-tag.san { background: rgba(192, 132, 252, 0.08); color: var(--color-san); }
+.category-tag.nas { background: rgba(52, 211, 153, 0.08); color: var(--color-nas); }
+.category-tag.vmware { background: rgba(251, 146, 60, 0.08); color: var(--color-vmware); }
+.category-tag.powershell { background: rgba(96, 165, 250, 0.08); color: var(--color-powershell); }
+.category-tag.cloud { background: rgba(250, 204, 21, 0.08); color: var(--color-cloud); }
+.category-tag.containers { background: rgba(244, 63, 94, 0.08); color: var(--color-containers); }
 
 /* ==========================================================================
    EMPTY STATE STYLING
@@ -722,7 +768,7 @@ body::before {
     display: none;
   }
   
-  .cheatsheet-row {
+  .row-main {
     grid-template-columns: 1fr;
     gap: 0.75rem;
     padding: 1.25rem 1.5rem;
@@ -740,4 +786,369 @@ body::before {
     width: 100%;
     margin-top: 0.5rem;
   }
+  
+  .details-inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   THEME SWITCHER BUTTON STYLES
+   ========================================================================== */
+.theme-toggle-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+.theme-toggle-btn:hover {
+  color: var(--text-main);
+  border-color: var(--text-dark);
+  background-color: var(--bg-input);
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   AUTO-SUGGESTIONS DROPDOWN STYLES
+   ========================================================================== */
+.search-suggestions-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-dim);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 0.5rem 0;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.suggestions-header {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dark);
+  font-weight: 700;
+  padding: 0.5rem 1rem 0.25rem 1rem;
+  border-bottom: 1px solid var(--border-dim);
+  margin-bottom: 0.25rem;
+}
+
+.suggestion-item {
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  border-bottom: 1px solid rgba(156, 163, 175, 0.05);
+  transition: background-color var(--transition-fast);
+}
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+.suggestion-item:hover, .suggestion-item.active {
+  background-color: var(--bg-input);
+}
+.suggestion-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.suggestion-title::before {
+  content: "🔧";
+  font-size: 0.85rem;
+}
+.suggestion-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding-left: 1.35rem;
+}
+
+/* ==========================================================================
+   TROUBLESHOOTING GUIDE BANNER
+   ========================================================================== */
+.troubleshooting-banner {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 100%);
+  border: 1px solid var(--border-focus);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-md);
+  animation: fadeIn 0.25s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+.troubleshooting-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: var(--border-focus);
+}
+
+.banner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+.banner-title-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.banner-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--primary);
+  letter-spacing: 1px;
+}
+.banner-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+.banner-close-btn {
+  background: var(--bg-input);
+  border: 1px solid var(--border-dim);
+  border-radius: 6px;
+  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.banner-close-btn:hover {
+  color: var(--text-main);
+  border-color: var(--text-dark);
+}
+
+.banner-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.banner-step {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all var(--transition-fast);
+}
+.banner-step:hover {
+  border-color: var(--border-focus);
+  transform: translateX(4px);
+  box-shadow: var(--shadow-sm);
+}
+.step-number {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--border-focus);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.step-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.step-desc {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.step-cmd-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  color: var(--primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  width: fit-content;
+  padding: 0;
+}
+.step-cmd-btn:hover {
+  text-decoration: underline;
+  color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   EXPANDABLE ROW ACCORDION & TERMINAL SIMULATOR
+   ========================================================================== */
+.row-details {
+  width: 100%;
+  padding: 0 1.5rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-top: 1px solid transparent;
+  background-color: rgba(17, 24, 39, 0.2);
+}
+
+.cheatsheet-row.expanded {
+  background-color: rgba(17, 24, 39, 0.15);
+}
+.cheatsheet-row.expanded .row-main {
+  background-color: rgba(17, 24, 39, 0.25);
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.cheatsheet-row.expanded .row-details {
+  max-height: 600px;
+  padding: 1.5rem;
+  border-top: 1px solid var(--border-dim);
+}
+
+.details-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2rem;
+}
+
+.details-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.details-info h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  color: var(--text-dark);
+}
+.details-info p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.terminal-simulator {
+  background-color: #030712;
+  border: 1px solid var(--border-dim);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+.terminal-header {
+  background-color: #0b0f19;
+  border-bottom: 1px solid var(--border-dim);
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.terminal-dots {
+  display: flex;
+  gap: 0.35rem;
+}
+.terminal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.terminal-dot.red { background-color: #ef4444; }
+.terminal-dot.yellow { background-color: #f59e0b; }
+.terminal-dot.green { background-color: #10b981; }
+.terminal-title {
+  color: var(--text-dark);
+  font-size: 0.7rem;
+  font-family: 'Fira Code', monospace;
+}
+.terminal-btn-run {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-dim);
+  color: var(--text-main);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.terminal-btn-run:hover {
+  background-color: var(--border-dim);
+  color: #fff;
+}
+.terminal-body {
+  padding: 1rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  color: var(--text-main);
+  min-height: 140px;
+  max-height: 220px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  line-height: 1.4;
+  text-align: left;
+}
+.terminal-prompt {
+  color: #10b981;
+  margin-right: 0.5rem;
+}
+.terminal-cmd-text {
+  color: #f3f4f6;
+}
+.terminal-output-text {
+  color: #9ca3af;
+  margin-top: 0.5rem;
+  display: block;
+}
+.terminal-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  background-color: #f3f4f6;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
 }

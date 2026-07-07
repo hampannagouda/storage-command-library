@@ -649,9 +649,375 @@ C:\\Temp`
 WindowsProductName         : Windows 10 Enterprise
 OSArchitecture             : 64-bit
 CsProcessors               : {Intel(R) Core(TM) i7...}`
+  },
+
+  // ==========================================
+  // --- ADDITIONAL LINUX TROUBLESHOOTING ---
+  // ==========================================
+  {
+    id: "linux-du",
+    category: "Linux",
+    name: "du",
+    description: "Displays disk usage for files and directories.",
+    syntax: "du [options] [path]",
+    example: "du -sh /var/log/*",
+    expectedOutput: `24M     /var/log/apache2
+1.2G    /var/log/journal
+120K    /var/log/syslog`
+  },
+  {
+    id: "linux-find-large",
+    category: "Linux",
+    name: "find (large files)",
+    description: "Locates files larger than a specified size in a directory tree.",
+    syntax: "find [path] -type f -size +[size]",
+    example: "find /var/log -type f -size +100M",
+    expectedOutput: `/var/log/journal/a84c98f828a2/system.journal
+/var/log/nginx/access.log.1`
+  },
+  {
+    id: "linux-chown",
+    category: "Linux",
+    name: "chown",
+    description: "Changes the owner and/or group of a file or directory.",
+    syntax: "chown [owner]:[group] [file_path]",
+    example: "chown -R www-data:www-data /var/www/html",
+    expectedOutput: ""
+  },
+  {
+    id: "linux-iostat",
+    category: "Linux",
+    name: "iostat",
+    description: "Reports CPU statistics and input/output statistics for devices.",
+    syntax: "iostat [options] [interval] [count]",
+    example: "iostat -xz 1 3",
+    expectedOutput: `Linux 5.15.0-76-generic (storage-node)
+
+Device             r/s     w/s     rkB/s     wkB/s   await r_await w_await  %util
+sda               0.12    4.80      2.40     64.20    4.20    1.50    4.80   2.10
+sdb               0.02   92.40      0.80   1024.00   12.40    3.10   12.50  14.80`
+  },
+  {
+    id: "linux-iotop",
+    category: "Linux",
+    name: "iotop",
+    description: "Displays live disk I/O usage information by process in real-time.",
+    syntax: "iotop -o",
+    example: "iotop -o",
+    expectedOutput: `Total DISK READ:      0.00 B/s | Total DISK WRITE:     12.40 M/s
+    TID  PRIO  USER     DISK READ  DISK WRITE  SWAPIN     IO>    COMMAND
+   1042 be/4  mysql       0.00 B/s   10.22 M/s  0.00 %  8.12 % mysqld [connection]
+   3821 be/4  root        0.00 B/s    2.18 M/s  0.00 %  1.45 % dd if=/dev/zero of=/tmp/test`
+  },
+  {
+    id: "linux-lsof",
+    category: "Linux",
+    name: "lsof",
+    description: "Lists open files and the active processes that opened them.",
+    syntax: "lsof [file_path_or_directory]",
+    example: "lsof /mnt/data",
+    expectedOutput: `COMMAND   PID USER   FD   TYPE DEVICE SIZE/OFF   NODE NAME
+apache2  2048 root    3r   DIR   8,17     4096      2 /mnt/data
+apache2  2049 www    3r   DIR   8,17     4096      2 /mnt/data`
+  },
+  {
+    id: "linux-fuser",
+    category: "Linux",
+    name: "fuser",
+    description: "Identifies processes using files, directories, or mount points.",
+    syntax: "fuser [options] [file_or_directory]",
+    example: "fuser -v /mnt/data",
+    expectedOutput: `                     USER        PID ACCESS COMMAND
+/mnt/data:           root       2048 ..c.. apache2
+                     www-data   2049 ..c.. apache2`
+  },
+
+  // ==========================================
+  // --- ADDITIONAL POWERSHELL STORAGE ---
+  // ==========================================
+  {
+    id: "powershell-get-volume",
+    category: "PowerShell",
+    name: "Get-Volume",
+    description: "Displays details about active volumes on Windows.",
+    syntax: "Get-Volume",
+    example: "Get-Volume -DriveLetter C",
+    expectedOutput: `DriveLetter FriendlyName FileSystemType DriveType HealthStatus SizeRemaining      Size
+----------- ------------ -------------- --------- ------------ -------------      ----
+C           OS           NTFS           Fixed     Healthy           45.2 GB 119.89 GB`
+  },
+  {
+    id: "powershell-get-disk",
+    category: "PowerShell",
+    name: "Get-Disk",
+    description: "Lists physical disk devices and their statuses.",
+    syntax: "Get-Disk",
+    example: "Get-Disk",
+    expectedOutput: `Number FriendlyName           OperationalStatus Total Size Partition Style
+------ ------------           ----------------- ---------- ---------------
+0      NVMe SAMSUNG 512GB     Online             476.94 GB GPT
+1      PURE FlashArray LUN    Online             2.00 TB   RAW`
+  },
+  {
+    id: "powershell-initialize-disk",
+    category: "PowerShell",
+    name: "Initialize-Disk",
+    description: "Initializes a raw disk partition table (GPT/MBR).",
+    syntax: "Initialize-Disk -Number [disk_number] -PartitionStyle [GPT/MBR]",
+    example: "Initialize-Disk -Number 1 -PartitionStyle GPT",
+    expectedOutput: ""
+  },
+  {
+    id: "powershell-new-partition",
+    category: "PowerShell",
+    name: "New-Partition",
+    description: "Creates a partition layout on an initialized disk.",
+    syntax: "New-Partition -DiskNumber [number] -UseMaximumSize -AssignDriveLetter",
+    example: "New-Partition -DiskNumber 1 -UseMaximumSize -AssignDriveLetter",
+    expectedOutput: `DiskNumber PartitionNumber DriveLetter LbaOffset  Type   Size
+---------- --------------- ----------- ---------  ----   ----
+1          1               E           1048576    Basic  2.00 TB`
+  },
+  {
+    id: "powershell-format-volume",
+    category: "PowerShell",
+    name: "Format-Volume",
+    description: "Formats a partition volume with a file system.",
+    syntax: "Format-Volume -DriveLetter [letter] -FileSystem [NTFS/ReFS] -NewFileSystemLabel [label]",
+    example: "Format-Volume -DriveLetter E -FileSystem NTFS -NewFileSystemLabel \"DataVolume\"",
+    expectedOutput: `DriveLetter FriendlyName FileSystemType DriveType HealthStatus SizeRemaining    Size
+----------- ------------ -------------- --------- ------------ -------------    ----
+E           DataVolume   NTFS           Fixed     Healthy            2.00 TB 2.00 TB`
+  },
+
+  // ==========================================
+  // --- CLOUD STORAGE COMMANDS ---
+  // ==========================================
+  {
+    id: "cloud-aws-s3-ls",
+    category: "Cloud",
+    name: "aws s3 ls",
+    description: "Lists Amazon S3 buckets or object prefix paths.",
+    syntax: "aws s3 ls [s3_path]",
+    example: "aws s3 ls s3://my-storage-bucket",
+    expectedOutput: `2026-07-01 12:00:00          0 
+2026-07-02 14:30:15     102455 backups/db_backup.sql
+2026-07-03 09:12:00    4205822 uploads/images.zip`
+  },
+  {
+    id: "cloud-aws-s3-cp",
+    category: "Cloud",
+    name: "aws s3 cp",
+    description: "Copies local files to S3 bucket prefix path or vice versa.",
+    syntax: "aws s3 cp [source] [destination]",
+    example: "aws s3 cp local_report.pdf s3://my-storage-bucket/reports/",
+    expectedOutput: "upload: ./local_report.pdf to s3://my-storage-bucket/reports/local_report.pdf"
+  },
+  {
+    id: "cloud-aws-s3-sync",
+    category: "Cloud",
+    name: "aws s3 sync",
+    description: "Synchronizes local directories to S3 (only copies modified files).",
+    syntax: "aws s3 sync [local_dir] [s3_path]",
+    example: "aws s3 sync ./dist s3://my-storage-bucket/static-site",
+    expectedOutput: `upload: dist/index.html to s3://my-storage-bucket/static-site/index.html
+upload: dist/assets/index.js to s3://my-storage-bucket/static-site/assets/index.js`
+  },
+  {
+    id: "cloud-az-container-create",
+    category: "Cloud",
+    name: "az storage container create",
+    description: "Creates a new container inside Azure Blob storage.",
+    syntax: "az storage container create --name [name] --account-name [account]",
+    example: "az storage container create --name prod-backups --account-name enterprisefilestore",
+    expectedOutput: `{
+  "created": true
+}`
+  },
+  {
+    id: "cloud-az-blob-upload",
+    category: "Cloud",
+    name: "az storage blob upload",
+    description: "Uploads a local file to Azure Blob storage container.",
+    syntax: "az storage blob upload --container-name [container] --file [path] --name [name] --account-name [account]",
+    example: "az storage blob upload --container-name prod-backups --file ./db.tar.gz --name database_latest.tar.gz --account-name enterprisefilestore",
+    expectedOutput: `{
+  "etag": "\\"0x8D9E3352B34B3AC\\"",
+  "lastModified": "2026-07-07T14:38:00+00:00"
+}`
+  },
+
+  // ==========================================
+  // --- CONTAINER STORAGE COMMANDS ---
+  // ==========================================
+  {
+    id: "containers-docker-vol-ls",
+    category: "Containers",
+    name: "docker volume ls",
+    description: "Lists all locally managed Docker volumes.",
+    syntax: "docker volume ls",
+    example: "docker volume ls",
+    expectedOutput: `DRIVER    VOLUME NAME
+local     db_data
+local     nginx_logs
+local     shared_assets`
+  },
+  {
+    id: "containers-docker-vol-create",
+    category: "Containers",
+    name: "docker volume create",
+    description: "Creates a new named storage volume for docker containers.",
+    syntax: "docker volume create [volume_name]",
+    example: "docker volume create app_configs",
+    expectedOutput: "app_configs"
+  },
+  {
+    id: "containers-docker-vol-inspect",
+    category: "Containers",
+    name: "docker volume inspect",
+    description: "Displays detailed configurations of a Docker volume, including mount paths.",
+    syntax: "docker volume inspect [volume_name]",
+    example: "docker volume inspect db_data",
+    expectedOutput: `[
+    {
+        "CreatedAt": "2026-07-01T10:00:00Z",
+        "Driver": "local",
+        "Mountpoint": "/var/lib/docker/volumes/db_data/_data",
+        "Name": "db_data",
+        "Scope": "local"
+    }
+]`
+  },
+  {
+    id: "containers-k8s-get-pv",
+    category: "Containers",
+    name: "kubectl get pv",
+    description: "Lists Persistent Volumes (PV) configured in the Kubernetes cluster.",
+    syntax: "kubectl get pv",
+    example: "kubectl get pv",
+    expectedOutput: `NAME             CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                   STORAGECLASS   AGE
+pv-nfs-share     50Gi       RWX            Retain           Bound    default/nfs-pvc         nfs-slow       5d
+pv-ssd-disk      10Gi       RWO            Delete           Bound    default/mysql-pvc       gp2-fast       2d`
+  },
+  {
+    id: "containers-k8s-get-pvc",
+    category: "Containers",
+    name: "kubectl get pvc",
+    description: "Lists Persistent Volume Claims (PVC) created by applications.",
+    syntax: "kubectl get pvc",
+    example: "kubectl get pvc",
+    expectedOutput: `NAME        STATUS   VOLUME         CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+nfs-pvc     Bound    pv-nfs-share   50Gi       RWX            nfs-slow       5d
+mysql-pvc   Bound    pv-ssd-disk    10Gi       RWO            gp2-fast       2d`
+  },
+  {
+    id: "containers-k8s-describe-pvc",
+    category: "Containers",
+    name: "kubectl describe pvc",
+    description: "Shows detailed configurations and events of a Persistent Volume Claim.",
+    syntax: "kubectl describe pvc [pvc_name]",
+    example: "kubectl describe pvc mysql-pvc",
+    expectedOutput: `Name:          mysql-pvc
+Namespace:     default
+StorageClass:  gp2-fast
+Status:        Bound
+Volume:        pv-ssd-disk
+Events:
+  Type    Reason                 Age   From                         Message
+  ----    ------                 ----  ----                         -------
+  Normal  ProvisioningSucceeded  5m    persistentvolume-controller  Successfully provisioned volume`
+  }
+];
+
+const TROUBLESHOOTING_ISSUES = [
+  {
+    id: "issue-disk-full",
+    issue: "Disk space is full / out of space",
+    symptoms: ["no space left on device", "disk 100% full", "write error space", "disk full", "low disk space", "run out of space", "clean up disk"],
+    steps: [
+      { step: 1, desc: "Check general disk partition capacity", cmdId: "linux-df" },
+      { step: 2, desc: "Find which folders consume the most space", cmdId: "linux-du" },
+      { step: 3, desc: "Find and list files larger than 100MB", cmdId: "linux-find-large" }
+    ]
+  },
+  {
+    id: "issue-permission-denied",
+    issue: "Permission Denied / access error on files",
+    symptoms: ["permission denied", "chmod", "cannot write file", "sudo required", "access denied", "write permission", "read permission"],
+    steps: [
+      { step: 1, desc: "Add read/write/execute permissions to files", cmdId: "linux-chmod" },
+      { step: 2, desc: "Change file owner or group to correct user", cmdId: "linux-chown" }
+    ]
+  },
+  {
+    id: "issue-nfs-mount-fail",
+    issue: "NFS network share mounting failed or timeout",
+    symptoms: ["mount.nfs: Connection timed out", "port mapper failure", "nfs mount failed", "cannot mount nfs", "timeout mounting"],
+    steps: [
+      { step: 1, desc: "Query remote NAS server for exported mounts", cmdId: "nas-showmount" },
+      { step: 2, desc: "Mount the NFS share with verbose parameters", cmdId: "nas-mount-nfs" }
+    ]
+  },
+  {
+    id: "issue-slow-disk",
+    issue: "Slow disk write/read performance / high latency",
+    symptoms: ["slow performance", "disk high latency", "input/output error", "io delay", "slow speed", "disk latency", "io bottleneck"],
+    steps: [
+      { step: 1, desc: "Monitor live disk read/write statistics", cmdId: "linux-iostat" },
+      { step: 2, desc: "Identify which process is causing heavy disk I/O", cmdId: "linux-iotop" }
+    ]
+  },
+  {
+    id: "issue-file-locked",
+    issue: "File is locked or in use by another program / cannot delete",
+    symptoms: ["file in use", "file locked", "device busy", "cannot delete file", "process locking", "who is using file"],
+    steps: [
+      { step: 1, desc: "List open files and the processes holding them", cmdId: "linux-lsof" },
+      { step: 2, desc: "Find which PID is using a specific file or mount point", cmdId: "linux-fuser" }
+    ]
+  },
+  {
+    id: "issue-new-disk-win",
+    issue: "Newly attached LUN/disk not showing up on Windows",
+    symptoms: ["disk offline", "raw disk", "initialize volume powershell", "new lun win", "initialize disk", "partition volume", "format ntfs"],
+    steps: [
+      { step: 1, desc: "Scan and check active system physical disk status", cmdId: "powershell-get-disk" },
+      { step: 2, desc: "Initialize the new disk to partition layout", cmdId: "powershell-initialize-disk" },
+      { step: 3, desc: "Create a new partition and assign drive letter", cmdId: "powershell-new-partition" },
+      { step: 4, desc: "Format the volume with NTFS file system", cmdId: "powershell-format-volume" }
+    ]
+  },
+  {
+    id: "issue-san-fc-down",
+    issue: "SAN Fiber Channel path down or HBA link offline",
+    symptoms: ["hba offline", "san path down", "no active fc ports", "wwn not visible", "fc path down", "sfpshow", "switch status"],
+    steps: [
+      { step: 1, desc: "Check Brocade switch state and port online status", cmdId: "san-switchshow" },
+      { step: 2, desc: "Verify switch transceiver light level power (SFP)", cmdId: "san-sfpshow" },
+      { step: 3, desc: "List Linux physical FC host HBA details and state", cmdId: "san-systool" },
+      { step: 4, desc: "Check physical FC HBA port details on Windows host", cmdId: "san-fcinfo" }
+    ]
+  },
+  {
+    id: "issue-k8s-mount-err",
+    issue: "Kubernetes PVC stuck / Volume Mount failure",
+    symptoms: ["pod mount fail", "pvc error", "volume bind failed", "kubernetes mount", "pvc pending", "pvc stuck"],
+    steps: [
+      { step: 1, desc: "Check the status of Persistent Volume Claims", cmdId: "containers-k8s-get-pvc" },
+      { step: 2, desc: "Describe the PVC to identify binding/provisioning errors", cmdId: "containers-k8s-describe-pvc" }
+    ]
+  },
+  {
+    id: "issue-s3-backup",
+    issue: "Back up / synchronize folders to Amazon S3",
+    symptoms: ["aws backup", "s3 sync folder", "upload folder to cloud", "backup to s3", "s3 bucket upload"],
+    steps: [
+      { step: 1, desc: "List existing AWS S3 buckets in account", cmdId: "cloud-aws-s3-ls" },
+      { step: 2, desc: "Synchronize local folder to remote AWS S3 bucket", cmdId: "cloud-aws-s3-sync" }
+    ]
   }
 ];
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { INITIAL_COMMANDS };
+  module.exports = { INITIAL_COMMANDS, TROUBLESHOOTING_ISSUES };
 }

@@ -67,6 +67,18 @@
               <span id="count-powershell" class="cat-count">0</span>
             </button>
           </li>
+          <li>
+            <button id="btn-cat-cloud" class="category-btn" data-category="Cloud">
+              <span class="cat-name">Cloud Storage</span>
+              <span id="count-cloud" class="cat-count">0</span>
+            </button>
+          </li>
+          <li>
+            <button id="btn-cat-containers" class="category-btn" data-category="Containers">
+              <span class="cat-name">Container Storage</span>
+              <span id="count-containers" class="cat-count">0</span>
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -88,6 +100,10 @@
           <h1 class="page-title">Storage Commands Sheet <span class="badge" id="category-badge">All</span></h1>
           <p class="page-description">Basic commands matching their operational purposes for beginners.</p>
         </div>
+        <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle theme">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
       </header>
 
       <!-- Search Bar -->
@@ -97,11 +113,19 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" id="search-input" placeholder="Search commands, syntax, or purpose (e.g. ls, copy-item, mount)..." aria-label="Search command library">
+          <input type="text" id="search-input" placeholder="Search commands, scenarios, or issues (e.g. disk full, permission denied, mount)..." aria-label="Search command library" autocomplete="off">
           <button id="btn-clear-search" class="clear-search-btn" aria-label="Clear search" style="display: none;">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
+          <div id="search-suggestions" class="search-suggestions-dropdown" style="display: none;">
+            <!-- Suggested Issues / Scenarios will go here -->
+          </div>
         </div>
+      </section>
+
+      <!-- Troubleshooting Guide Banner -->
+      <section id="troubleshooting-banner" class="troubleshooting-banner" style="display: none;">
+        <!-- Dynamically populated when an issue is selected -->
       </section>
 
       <!-- Cheatsheet Table Layout -->
